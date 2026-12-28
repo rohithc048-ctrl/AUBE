@@ -79,12 +79,27 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  /* ── 3. Spider Web Parallax (Cursor on Desktop + Scroll on Mobile) ── */
+  /* ── 3. Spider Web Parallax (Smooth rAF — idle-stopped, zero stutter) ── */
   const webBg = document.querySelector(".dawn-grid-bg");
   let targetX = window.innerWidth * 0.5;
   let targetY = window.innerHeight * 0.3;
   let curX = targetX;
   let curY = targetY;
+  let webRaf = null;
+
+  function renderWebParallax() {
+    webRaf = null;
+    if (!webBg || html.classList.contains("intro-pending")) return;
+    curX += (targetX - curX) * 0.09;
+    curY += (targetY - curY) * 0.09;
+    const nx = (curX / window.innerWidth - 0.5) * -14;
+    const ny = (curY / window.innerHeight - 0.5) * -10;
+    const sy = Math.min(22, window.scrollY * 0.02);
+    webBg.style.transform = `translate3d(${nx.toFixed(2)}px, ${(ny - sy).toFixed(2)}px, 0) scale(1.02)`;
+    if (Math.abs(targetX - curX) > 0.25 || Math.abs(targetY - curY) > 0.25) {
+      webRaf = requestAnimationFrame(renderWebParallax);
+    }
+  }
 
   if (webBg) {
     if (!isTouch) {
@@ -93,35 +108,39 @@
         (e) => {
           targetX = e.clientX;
           targetY = e.clientY;
+          if (!webRaf && !html.classList.contains("intro-pending")) {
+            webRaf = requestAnimationFrame(renderWebParallax);
+          }
         },
         { passive: true }
       );
-
-      function animatePointer() {
-        curX += (targetX - curX) * 0.11;
-        curY += (targetY - curY) * 0.11;
-
-        if (!html.classList.contains("intro-pending")) {
-          const nx = (curX / window.innerWidth - 0.5) * -18;
-          const ny = (curY / window.innerHeight - 0.5) * -14;
-          const sy = Math.min(24, window.scrollY * 0.025);
-          webBg.style.transform = `translate3d(${nx.toFixed(2)}px, ${(ny - sy).toFixed(2)}px, 0) scale(1.03)`;
-        }
-
-        requestAnimationFrame(animatePointer);
-      }
-      requestAnimationFrame(animatePointer);
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!webRaf && !html.classList.contains("intro-pending")) {
+            webRaf = requestAnimationFrame(renderWebParallax);
+          }
+        },
+        { passive: true }
+      );
     } else {
-      // Mobile: keep the exact same living parallax motion synced smoothly to scroll
+      let mRaf = null;
       const updateMobileWeb = () => {
+        mRaf = null;
         if (html.classList.contains("intro-pending")) return;
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const p = window.scrollY / max;
-        const ny = (p - 0.5) * -28;
-        const nx = Math.sin(p * Math.PI * 2) * 8;
-        webBg.style.transform = `translate3d(${nx.toFixed(2)}px, ${ny.toFixed(2)}px, 0) scale(1.03)`;
+        const ny = (p - 0.5) * -20;
+        const nx = Math.sin(p * Math.PI * 2) * 6;
+        webBg.style.transform = `translate3d(${nx.toFixed(2)}px, ${ny.toFixed(2)}px, 0) scale(1.02)`;
       };
-      window.addEventListener("scroll", updateMobileWeb, { passive: true });
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!mRaf) mRaf = requestAnimationFrame(updateMobileWeb);
+        },
+        { passive: true }
+      );
       updateMobileWeb();
     }
   }
@@ -215,21 +234,30 @@
     bindLetterWave(el);
   }
 
-  /* Locked-placement letter wave: works on desktop cursor AND mobile touch-glide */
+  /* Locked-placement letter wave: rAF-batched (zero layout thrash), works on desktop & mobile */
   function bindLetterWave(heading) {
-    const applyWaveAt = (mx, my) => {
-      const chars = heading.querySelectorAll(".m-char");
-      if (!chars.length) return;
-      const radius = isTouch ? 74 : 92;
+    let waveRaf = null;
+    let lastX = 0;
+    let lastY = 0;
 
-      chars.forEach((ch) => {
-        const rect = ch.getBoundingClientRect();
+    const flushWave = () => {
+      waveRaf = null;
+      if (!heading.classList.contains("m-letters-in")) return;
+      const chars = Array.from(heading.querySelectorAll(".m-char"));
+      if (!chars.length) return;
+      const radius = isTouch ? 70 : 88;
+
+      // Batch DOM reads first
+      const rects = chars.map((ch) => ch.getBoundingClientRect());
+      // Then apply writes together (zero layout thrash)
+      chars.forEach((ch, i) => {
+        const rect = rects[i];
         const cx = rect.left + rect.width * 0.5;
         const cy = rect.top + rect.height * 0.5;
-        const dist = Math.hypot(mx - cx, my - cy);
+        const dist = Math.hypot(lastX - cx, lastY - cy);
         if (dist < radius) {
           const strength = 1 - dist / radius;
-          const lift = -(strength * 3.2).toFixed(2);
+          const lift = -(strength * 3).toFixed(2);
           ch.style.transform = `translate3d(0, ${lift}px, 0)`;
           ch.classList.add("is-wave");
         } else if (ch.classList.contains("is-wave")) {
@@ -239,24 +267,34 @@
       });
     };
 
+    const scheduleWave = (mx, my) => {
+      lastX = mx;
+      lastY = my;
+      if (!waveRaf) waveRaf = requestAnimationFrame(flushWave);
+    };
+
     const resetWave = () => {
+      if (waveRaf) {
+        cancelAnimationFrame(waveRaf);
+        waveRaf = null;
+      }
       heading.querySelectorAll(".m-char.is-wave").forEach((ch) => {
         ch.style.transform = "";
         ch.classList.remove("is-wave");
       });
     };
 
-    heading.addEventListener("pointermove", (e) => applyWaveAt(e.clientX, e.clientY), { passive: true });
+    heading.addEventListener("pointermove", (e) => scheduleWave(e.clientX, e.clientY), { passive: true });
     heading.addEventListener("pointerleave", resetWave);
     heading.addEventListener(
       "touchmove",
       (e) => {
         const t = e.touches && e.touches[0];
-        if (t) applyWaveAt(t.clientX, t.clientY);
+        if (t) scheduleWave(t.clientX, t.clientY);
       },
       { passive: true }
     );
-    heading.addEventListener("touchend", () => setTimeout(resetWave, 220), { passive: true });
+    heading.addEventListener("touchend", () => setTimeout(resetWave, 200), { passive: true });
   }
 
   /* Apply true letter-by-letter left-to-right typing to headings */
@@ -278,7 +316,7 @@
   const revealImmediately = () => {
     headings.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.98) {
+      if (rect.top < window.innerHeight * 1.05) {
         el.classList.add("m-letters-in");
       }
     });
@@ -300,14 +338,16 @@
   function playAubeIntro() {
     const backdrop = document.getElementById("aubeIntroBackdrop");
     const wordmark = document.getElementById("aubeWordmark");
-    const INTRO_SESSION_KEY = "aube_intro_seen_v1";
 
     // Only run on landing page when pre-paint check enabled it
     if (!backdrop || !wordmark || !html.classList.contains("intro-pending") || reducedMotion) {
-      html.classList.remove("intro-pending", "intro-glow-on", "intro-u-glow", "intro-fading", "intro-ink-dark", "intro-nav-in", "intro-hero-in");
+      html.classList.remove("intro-pending", "intro-ready", "intro-glow-on", "intro-u-glow", "intro-fading", "intro-ink-dark", "intro-nav-in", "intro-hero-in");
       requestAnimationFrame(() => requestAnimationFrame(revealImmediately));
       return;
     }
+
+    // Ensure starting viewport is locked cleanly at top before measuring navbar coordinates
+    window.scrollTo(0, 0);
 
     let cleaned = false;
     const cleanup = () => {
@@ -319,6 +359,7 @@
       wordmark.style.opacity = "";
       html.classList.remove(
         "intro-pending",
+        "intro-ready",
         "intro-glow-on",
         "intro-u-glow",
         "intro-fading",
@@ -326,9 +367,6 @@
         "intro-nav-in",
         "intro-hero-in"
       );
-      try {
-        sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-      } catch (e) {}
       requestAnimationFrame(() => requestAnimationFrame(revealImmediately));
     };
 
@@ -350,10 +388,13 @@
     const dx = vw / 2 - nativeCx;
     const dy = vh / 2 - nativeCy;
 
-    // Pin exact element dead-center & hidden L→R before first animated frame (zero flash!)
+    // Pin exact element dead-center & hidden L→R before exposing it (zero top-left flash!)
     wordmark.style.transition = "none";
     wordmark.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${startScale.toFixed(3)})`;
     wordmark.style.clipPath = "inset(-0.25em 100% -0.35em -0.1em)";
+    void wordmark.offsetWidth;
+    // Now that coordinates are locked in center, allow it to become visible for L→R reveal
+    html.classList.add("intro-ready");
     void wordmark.offsetWidth;
 
     // Escape or click skips gracefully without trapping focus
@@ -454,17 +495,34 @@
   ].join(", ");
 
   if (!isTouch) {
-    document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest(CARD_SELECTOR);
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const px = (x / rect.width - 0.5) * 2;
-      const py = (y / rect.height - 0.5) * 2;
-      card.style.transform = `perspective(900px) rotateX(${(-py * 2.6).toFixed(2)}deg) rotateY(${(px * 2.8).toFixed(2)}deg) translateY(-3px)`;
-      card.dataset.mTilted = "true";
-    });
+    let tiltRaf = null;
+    let tiltCard = null;
+    let tiltX = 0;
+    let tiltY = 0;
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target.closest(CARD_SELECTOR);
+        if (!card) return;
+        tiltCard = card;
+        tiltX = e.clientX;
+        tiltY = e.clientY;
+        if (!tiltRaf) {
+          tiltRaf = requestAnimationFrame(() => {
+            tiltRaf = null;
+            if (!tiltCard) return;
+            const rect = tiltCard.getBoundingClientRect();
+            const px = ((tiltX - rect.left) / rect.width - 0.5) * 2;
+            const py = ((tiltY - rect.top) / rect.height - 0.5) * 2;
+            tiltCard.style.transition = "transform 110ms ease-out";
+            tiltCard.style.transform = `perspective(900px) rotateX(${(-py * 2.2).toFixed(2)}deg) rotateY(${(px * 2.4).toFixed(2)}deg) translateY(-3px)`;
+            tiltCard.dataset.mTilted = "true";
+          });
+        }
+      },
+      { passive: true }
+    );
 
     document.addEventListener(
       "pointerout",
@@ -472,8 +530,10 @@
         const card = e.target.closest(CARD_SELECTOR);
         if (!card || card.contains(e.relatedTarget)) return;
         if (card.dataset.mTilted === "true") {
+          card.style.transition = "transform 360ms cubic-bezier(0.16, 1, 0.3, 1)";
           card.style.transform = "";
           delete card.dataset.mTilted;
+          if (tiltCard === card) tiltCard = null;
         }
       },
       true

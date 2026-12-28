@@ -58,9 +58,33 @@
     contact: {
       instagramHandle: "@aubeai",
       instagramUrl: "https://instagram.com/aubeai",
-      email: "hello@aubeai.in",
+      email: "aubeai3336@gmail.com",
+      phone: "8125222620",
+      phoneDisplay: "+91 81252 22620",
+      whatsappUrl: "https://wa.me/918125222620",
       city: "Hyderabad, India",
       whatsappPreviewSender: "AUBE • Ananya AI",
+    },
+
+    /* ── Demo Booking Email Delivery (No Gmail Passwords in Frontend) ──
+     * Recommended: "web3forms" (free, reliable, works on static sites).
+     * Setup steps (takes 30 seconds):
+     *   1. Open https://web3forms.com
+     *   2. Enter aubeai3336@gmail.com and click "Create Access Key"
+     *   3. Copy the key from your inbox and paste it into web3FormsAccessKey below.
+     *
+     * Alternative providers supported without editing app.js:
+     *   - "formsubmit": uses https://formsubmit.co/ajax/aubeai3336@gmail.com
+     *                   (requires one-time inbox activation; note: formsubmit.co
+     *                    returned Cloudflare Error 525 during testing on Dec 28, 2026)
+     *   - "webhook":    posts JSON to integrations.n8nDemoWebhookUrl (n8n + Gmail)
+     */
+    emailDelivery: {
+      provider: "web3forms", // "web3forms" | "formsubmit" | "webhook"
+      destinationEmail: "aubeai3336@gmail.com",
+      web3FormsEndpoint: "https://api.web3forms.com/submit",
+      web3FormsAccessKey: "87c8f58d-3489-482c-803d-1024e72783c9",
+      formSubmitEndpoint: "https://formsubmit.co/ajax/aubeai3336@gmail.com",
     },
 
     /* ── Theme Colours (synced to CSS variables on load) ──────────── */
@@ -95,16 +119,18 @@
       ],
     },
 
-    /* ── Demo Login (Presentation Only — NOT Production Security) ── */
+    /* ── Authentication Config (Live-Ready — No Hardcoded Passwords) ─
+     * All demo/team passwords have been removed for public web hosting.
+     * Connect Firebase Authentication (or Supabase Auth) before enabling
+     * private school logins and live customer data.
+     */
     demoLogin: {
-      enabled: true,
-      requireAuthForDashboard: true,
-      email: "owner@aubeai.in",
-      password: "aube-demo-2026",
-      ownerName: "Raghavendra Rao",
-      role: "Owner (Demo Session)",
+      enabled: false,
+      requireAuthForDashboard: false,
+      ownerName: "Owner Preview",
+      role: "Sample Demo Preview",
       notice:
-        "This demo login is for presentation purposes only and is not secure production authentication. Connect Firebase Authentication before production launch.",
+        "Sample dashboard preview is publicly accessible with no credentials stored. Connect Firebase Authentication before handling live customer data.",
     },
 
     /* ── Future Live Integration Hooks ────────────────────────────── */

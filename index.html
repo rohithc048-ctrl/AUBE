@@ -1,30 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AUBE — AI enquiry-tracking system. No enquiry is forgotten.</title>
-  <meta name="description" content="AUBE (pronounced Obb) is a premium AI enquiry-tracking system for coaching centres and schools. Ananya answers calls in Telugu-English, saves every enquiry, sends WhatsApp summaries, and tracks every follow-up." />
+  <meta name="description"
+    content="AUBE (pronounced Obb) is a premium AI enquiry-tracking system for coaching centres and schools. Ananya answers calls in Telugu-English, saves every enquiry, sends WhatsApp summaries, and tracks every follow-up." />
   <link rel="icon" type="image/png" href="assets/aube-logo-light.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="landing.css" />
   <script>
     (function () {
       try {
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var seen = sessionStorage.getItem("aube_intro_seen_v1") === "1";
-        if (!reduced && !seen) {
+        var deepHash = window.location.hash && window.location.hash !== "#top";
+        if (!reduced && !deepHash) {
           document.documentElement.classList.add("intro-pending");
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 </head>
+
 <body>
-  <!-- ── Deep-Black Opening Curtain (exact navbar AUBE element travels above this) ── -->
+  <!-- ── Pure-White Opening Curtain (exact navbar AUBE element travels above this) ── -->
   <div class="aube-intro-backdrop" id="aubeIntroBackdrop" aria-hidden="true">
     <div class="aube-intro-glow"></div>
   </div>
@@ -33,10 +38,14 @@
 
   <!-- ── Top Pilot Announcement Bar ───────────────────────────────── -->
   <div class="announce-bar" id="announceBar" role="region" aria-label="Pilot availability">
-    <span>Pilot open for coaching centres &amp; schools — <strong>₹2,999 setup · ₹1,999/month</strong> (100 mins included)</span>
+    <span>Pilot open for coaching centres &amp; schools — <strong>₹2,999 setup · ₹1,999/month</strong> (100 mins
+      included)</span>
     <a href="#book-demo" class="announce-cta">Book a Pilot →</a>
     <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss announcement">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
     </button>
   </div>
 
@@ -50,19 +59,19 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works" class="nav-link">How it works</a>
         <a href="#hear-a-call" class="nav-link">Voices</a>
-        <a href="login.html" class="nav-link">Dashboard</a>
         <a href="#pricing" class="nav-link">Pricing</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="login.html" class="btn btn-ghost btn-sm">Owner Login</a>
         <a href="#book-demo" class="btn btn-primary btn-sm">Book a Demo</a>
       </div>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"/>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+        aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
@@ -71,12 +80,10 @@
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
     <a href="#how-it-works">How it works</a>
     <a href="#hear-a-call">Voices</a>
-    <a href="login.html">Dashboard</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
     <div class="mobile-drawer-actions">
-      <a href="login.html" class="btn btn-secondary btn-sm">Owner Login</a>
-      <a href="#book-demo" class="btn btn-primary btn-sm">Book a Demo</a>
+      <a href="#book-demo" class="btn btn-primary btn-sm" style="grid-column: span 2;">Book a Demo</a>
     </div>
   </nav>
 
@@ -88,14 +95,20 @@
         <!-- Voice Greeting Pill -->
         <div class="voice-pill" aria-label="Ananya Telugu-English AI assistant preview">
           <span class="voice-pill-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
           </span>
           <span class="voice-pill-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span class="voice-pill-script" id="greetingCycle" lang="te" aria-live="polite">నమస్కారం</span>
           <span class="voice-pill-sep" aria-hidden="true"></span>
           <span class="voice-pill-lang">Telugu-English-Hindi · Ananya AI</span>
           <button type="button" class="voice-pill-play" id="heroHearCallBtn">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
             Hear a call
           </button>
         </div>
@@ -106,16 +119,21 @@
         </h1>
 
         <p class="hero-subtitle hero-business-statement" id="heroBusinessStatement">
-          <strong>Every missed call is a lost admission.</strong> AUBE helps coaching centres and schools answer every enquiry in natural Telugu-English, capture caller details automatically, notify leadership on WhatsApp, and track every follow-up through to enrolment.
+          <strong>Every missed call is a lost admission.</strong> AUBE helps coaching centres and schools answer every
+          enquiry in natural Telugu-English, capture caller details automatically, notify leadership on WhatsApp, and
+          track every follow-up through to enrolment.
         </p>
 
         <div class="hero-ctas">
           <a href="#book-demo" class="btn btn-primary btn-lg">
             Book a Demo
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </a>
-          <a href="login.html" class="btn btn-secondary btn-lg">
-            View Dashboard
+          <a href="#hear-a-call" class="btn btn-secondary btn-lg">
+            Hear a Call
           </a>
         </div>
 
@@ -123,7 +141,11 @@
         <div class="pillar-strip" role="list" aria-label="Core capabilities">
           <div class="pillar-item" role="listitem">
             <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
             </span>
             <div>
               <h3>Inbound calls</h3>
@@ -133,7 +155,11 @@
 
           <div class="pillar-item" role="listitem">
             <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
             </span>
             <div>
               <h3>WhatsApp &amp; auto-save</h3>
@@ -143,7 +169,11 @@
 
           <div class="pillar-item" role="listitem">
             <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8" />
+                <path d="M17 7h4v4" />
+              </svg>
             </span>
             <div>
               <h3>Follow-up pipeline</h3>
@@ -170,11 +200,8 @@
 
             <div class="builder-textarea-wrap">
               <label for="builderInput" class="sr-only">Describe what Ananya should ask and capture</label>
-              <textarea
-                id="builderInput"
-                class="builder-textarea"
-                placeholder="e.g. Answer Intermediate MPC fee &amp; hostel enquiries, ask preferred callback time, and send me a WhatsApp summary"
-              >Answer Intermediate MPC fee &amp; hostel enquiries, ask preferred callback time, and send me a WhatsApp summary.</textarea>
+              <textarea id="builderInput" class="builder-textarea"
+                placeholder="e.g. Answer Intermediate MPC fee &amp; hostel enquiries, ask preferred callback time, and send me a WhatsApp summary">Answer Intermediate MPC fee &amp; hostel enquiries, ask preferred callback time, and send me a WhatsApp summary.</textarea>
             </div>
 
             <div class="builder-actions-row">
@@ -187,7 +214,10 @@
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="builderPreviewBtn">
                 Preview Ananya’s Flow
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </button>
             </div>
 
@@ -207,12 +237,15 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Hear a sample call</span>
-          <h2 class="section-title kinetic-title">Natural <span class="accent-text">Telugu-English</span> conversations parents actually trust.</h2>
+          <h2 class="section-title kinetic-title">Natural <span class="accent-text">Telugu-English</span> conversations
+            parents actually trust.</h2>
           <p class="section-desc">
-            No robotic press-1 menus. Press play below to preview how Ananya greets a parent, gathers admission details, and hands the owner a clean WhatsApp summary.
+            No robotic press-1 menus. Press play below to preview how Ananya greets a parent, gathers admission details,
+            and hands the owner a clean WhatsApp summary.
           </p>
           <div class="lang-roadmap" aria-label="Language support and roadmap">
-            <span class="lang-chip lang-chip--live"><span class="dot" aria-hidden="true"></span>Telugu-English · Live</span>
+            <span class="lang-chip lang-chip--live"><span class="dot" aria-hidden="true"></span>Telugu-English ·
+              Live</span>
             <span class="lang-chip lang-chip--live"><span class="dot" aria-hidden="true"></span>English · Live</span>
             <span class="lang-chip">Hindi · Planned</span>
             <span class="lang-chip">Tamil · Planned</span>
@@ -227,7 +260,8 @@
                 <div class="voice-orb" aria-hidden="true">A</div>
                 <div>
                   <h3 style="font-size:1.2rem;">Ananya · AI Assistant</h3>
-                  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">Telugu-English · Warm &amp; conversational</div>
+                  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">
+                    Telugu-English · Warm &amp; conversational</div>
                 </div>
               </div>
               <span class="status-badge status-badge--joined">Sample Call</span>
@@ -239,10 +273,13 @@
               <audio id="lpSampleAudio" preload="metadata" src="/sample-call-audio.mp3"></audio>
               <div class="voice-audio-row">
                 <button type="button" class="lp-play-btn" id="lpPlayBtn" aria-label="Play sample call">
-                  <svg id="lpPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="lpPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
                 </button>
                 <div class="lp-scrubber-wrap">
-                  <input type="range" class="lp-scrubber" id="lpScrubber" min="0" max="102" value="0" aria-label="Sample call timeline" />
+                  <input type="range" class="lp-scrubber" id="lpScrubber" min="0" max="102" value="0"
+                    aria-label="Sample call timeline" />
                   <div class="lp-timecodes">
                     <span id="lpCurTime">00:00</span>
                     <span id="lpTotalTime">01:42</span>
@@ -250,20 +287,21 @@
                 </div>
               </div>
               <div class="lp-audio-note" id="lpAudioFallback" hidden>
-                Audio file not yet added at <code style="font-family:var(--font-mono);">/sample-call-audio.mp3</code>. Press Play to step through the live Telugu-English transcript preview.
+                Audio file not yet added at <code style="font-family:var(--font-mono);">/sample-call-audio.mp3</code>.
+                Press Play to step through the live Telugu-English transcript preview.
               </div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:auto;">
-              <a href="login.html" class="btn btn-secondary btn-sm">Open Full Call Recordings →</a>
-              <a href="#book-demo" class="btn btn-ghost btn-sm">Hear it with your institute name</a>
+              <a href="#book-demo" class="btn btn-secondary btn-sm">Hear it with your institute name</a>
             </div>
           </div>
 
           <div class="voice-transcript-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
               <h3 style="font-size:1.05rem;">Live Transcript Preview</h3>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Click any line to jump</span>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Click any line to
+                jump</span>
             </div>
             <div class="lp-transcript-list" id="lpTranscriptList"></div>
           </div>
@@ -273,51 +311,61 @@
 
     <!-- ── Problem Section ────────────────────────────────────────── -->
     <section class="section motion-problems" id="problems">
-      <div class="section-aura section-aura--problems" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">The silent leak</span>
-          <h2 class="section-title kinetic-title">
-            <span class="k-line"><span>Most admissions aren’t lost to</span></span>
-            <span class="k-line"><span>competitors. They’re lost to</span></span>
-            <span class="k-line"><span class="accent-text">silence.</span></span>
-          </h2>
-          <p class="section-desc">
-            During peak admission weeks, phone lines overlap, front desks get overwhelmed, and promising parent calls disappear into paper notebooks and missed-call logs.
-          </p>
-        </div>
-
         <div class="problem-grid reveal">
           <article class="problem-card">
             <div class="icon-box icon-box--coral" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M23 1 1 23"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" />
+                <path d="M23 1 1 23" />
+              </svg>
             </div>
             <h3>Missed calls</h3>
-            <p>Parents calling after hours, during assembly, or while classes run hear silence—and simply dial the next institute.</p>
+            <p>Parents calling after hours, during assembly, or while classes run hear silence—and simply dial the next
+              institute.</p>
           </article>
 
           <article class="problem-card">
             <div class="icon-box icon-box--coral" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
             </div>
             <h3>Busy receptionist</h3>
-            <p>When walk-in parents are waiting at the desk, incoming calls get cut short or scribbled down without complete details.</p>
+            <p>When walk-in parents are waiting at the desk, incoming calls get cut short or scribbled down without
+              complete details.</p>
           </article>
 
           <article class="problem-card">
             <div class="icon-box icon-box--coral" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
             </div>
             <h3>Forgotten callbacks</h3>
-            <p>“I’ll call back at 4 PM” turns into next week when there’s no clear reminder separating overdue calls from today’s list.</p>
+            <p>“I’ll call back at 4 PM” turns into next week when there’s no clear reminder separating overdue calls
+              from today’s list.</p>
           </article>
 
           <article class="problem-card">
             <div class="icon-box icon-box--coral" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 4 4 5-6" />
+              </svg>
             </div>
             <h3>No follow-up tracking</h3>
-            <p>Without a simple pipeline from enquiry to visit to joining, owners have zero visibility into who was called or what happened.</p>
+            <p>Without a simple pipeline from enquiry to visit to joining, owners have zero visibility into who was
+              called or what happened.</p>
           </article>
         </div>
       </div>
@@ -330,7 +378,8 @@
           <span class="eyebrow">How AUBE works</span>
           <h2 class="section-title">From first ring to tracked admission in four calm steps.</h2>
           <p class="section-desc">
-            No complex software training for your staff. Ananya handles the intake so your team focuses on counselling parents and closing visits.
+            No complex software training for your staff. Ananya handles the intake so your team focuses on counselling
+            parents and closing visits.
           </p>
         </div>
 
@@ -338,40 +387,61 @@
           <article class="step-card">
             <span class="step-num">STEP 01</span>
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <path d="M12 19v3" />
+              </svg>
             </div>
             <h3>Ananya answers in Telugu-English</h3>
-            <p>Warm, natural voice pickup greets parents immediately and understands everyday Telugu-English admission questions.</p>
+            <p>Warm, natural voice pickup greets parents immediately and understands everyday Telugu-English admission
+              questions.</p>
             <div class="step-pill">Day &amp; night pickup</div>
           </article>
 
           <article class="step-card">
             <span class="step-num">STEP 02</span>
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="3" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
             </div>
             <h3>Details are saved automatically</h3>
-            <p>Name, phone number, enquiry topic, and preferred callback window are captured cleanly into your structured dashboard.</p>
+            <p>Name, phone number, enquiry topic, and preferred callback window are captured cleanly into your
+              structured dashboard.</p>
             <div class="step-pill">No notebooks needed</div>
           </article>
 
           <article class="step-card">
             <span class="step-num">STEP 03</span>
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
             </div>
             <h3>WhatsApp summary &amp; reminder</h3>
-            <p>The owner receives a crisp WhatsApp summary right after the call, paired with a callback reminder inside the queue.</p>
+            <p>The owner receives a crisp WhatsApp summary right after the call, paired with a callback reminder inside
+              the queue.</p>
             <div class="step-pill">Instant owner awareness</div>
           </article>
 
           <article class="step-card">
             <span class="step-num">STEP 04</span>
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8" />
+                <path d="M17 7h4v4" />
+              </svg>
             </div>
             <h3>Track to Visit, Joined &amp; report</h3>
-            <p>Move enquiries through New → Called → Visit → Joined and review a clear monthly summary of calls and follow-ups.</p>
+            <p>Move enquiries through New → Called → Visit → Joined and review a clear monthly summary of calls and
+              follow-ups.</p>
             <div class="step-pill">Monthly clarity</div>
           </article>
         </div>
@@ -389,43 +459,68 @@
         <div class="features-grid reveal">
           <article class="feature-card">
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
             </div>
             <h3>Telugu-English AI answering</h3>
             <p>Parents speak naturally without repeating themselves or fighting rigid IVR keypad menus.</p>
             <div class="feature-mini-visual">
-              <div class="mini-chat-pill">“Inter MPC fees &amp; hostel details kavali” → <span class="accent-text">Captured cleanly</span></div>
+              <div class="mini-chat-pill">“Inter MPC fees &amp; hostel details kavali” → <span
+                  class="accent-text">Captured cleanly</span></div>
             </div>
           </article>
 
           <article class="feature-card">
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
             </div>
             <h3>Automatic enquiry saving</h3>
             <p>Every caller’s name, phone number, enquiry topic, and notes are logged straight into your dashboard.</p>
             <div class="feature-mini-visual">
-              <div class="mini-chat-pill" style="font-family:var(--font-mono);font-size:0.74rem;">ENQ-2041 · Venkatesh Rao · Saved ✓</div>
+              <div class="mini-chat-pill" style="font-family:var(--font-mono);font-size:0.74rem;">ENQ-2041 · Venkatesh
+                Rao · Saved ✓</div>
             </div>
           </article>
 
           <article class="feature-card">
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
             </div>
             <h3>WhatsApp owner summary</h3>
             <p>Know who called and why within seconds—right inside WhatsApp, even while you’re away from campus.</p>
             <div class="feature-mini-visual">
-              <div class="mini-chat-pill"><strong style="color:var(--accent-pistachio);">AUBE • Ananya:</strong> New NEET coaching enquiry from Srinivasulu Nair</div>
+              <div class="mini-chat-pill"><strong style="color:var(--accent-pistachio);">AUBE • Ananya:</strong> New
+                NEET coaching enquiry from Srinivasulu Nair</div>
             </div>
           </article>
 
           <article class="feature-card">
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
             </div>
             <h3>Callback reminders</h3>
-            <p>Overdue, today’s, and upcoming callbacks stay neatly separated so your staff knows exactly who to dial next.</p>
+            <p>Overdue, today’s, and upcoming callbacks stay neatly separated so your staff knows exactly who to dial
+              next.</p>
             <div class="feature-mini-visual">
               <div class="mini-chat-pill" style="display:flex;justify-content:space-between;align-items:center;">
                 <span>Overdue priority queue</span>
@@ -436,10 +531,17 @@
 
           <article class="feature-card">
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 12h1M14.5 12h1"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="6" cy="12" r="2.5" />
+                <circle cx="12" cy="12" r="2.5" />
+                <circle cx="18" cy="12" r="2.5" />
+                <path d="M8.5 12h1M14.5 12h1" />
+              </svg>
             </div>
             <h3>Status tracking</h3>
-            <p>Every family moves visibly across New → Called → Visit → Joined with notes, callback dates, and outcomes.</p>
+            <p>Every family moves visibly across New → Called → Visit → Joined with notes, callback dates, and outcomes.
+            </p>
             <div class="feature-mini-visual">
               <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
                 <span class="status-badge status-badge--new">New</span>
@@ -452,10 +554,14 @@
 
           <article class="feature-card">
             <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 20V10M18 20V4M6 20v-4" />
+              </svg>
             </div>
             <h3>Monthly report</h3>
-            <p>A crisp end-of-month overview summarizing calls answered, callbacks completed, campus visits, and joined students.</p>
+            <p>A crisp end-of-month overview summarizing calls answered, callbacks completed, campus visits, and joined
+              students.</p>
             <div class="feature-mini-visual">
               <div class="mini-bars" aria-hidden="true">
                 <span style="height:42%"></span>
@@ -480,13 +586,15 @@
         </div>
 
         <div class="audience-grid reveal" id="audienceTabs" role="tablist" aria-label="Industry use cases">
-          <button type="button" class="audience-card audience-card--primary is-active" role="tab" aria-selected="true" data-sector="coaching">
+          <button type="button" class="audience-card audience-card--primary is-active" role="tab" aria-selected="true"
+            data-sector="coaching">
             <span class="audience-tag">Primary Pilot</span>
             <h3>Coaching centres</h3>
             <p>JEE, NEET, foundation, and competitive exam enquiries handled during peak batch seasons.</p>
           </button>
 
-          <button type="button" class="audience-card audience-card--primary" role="tab" aria-selected="false" data-sector="schools">
+          <button type="button" class="audience-card audience-card--primary" role="tab" aria-selected="false"
+            data-sector="schools">
             <span class="audience-tag">Primary Pilot</span>
             <h3>Schools</h3>
             <p>Admissions, fee structure, hostel, transport, and scholarship calls captured clearly.</p>
@@ -522,7 +630,8 @@
           <span class="eyebrow">Pilot Pricing</span>
           <h2 class="section-title">Simple, transparent pricing for our early pilot partners.</h2>
           <p class="section-desc">
-            No surprise enterprise quotes. One focused pilot plan designed to prove AUBE on your real incoming enquiry flow.
+            No surprise enterprise quotes. One focused pilot plan designed to prove AUBE on your real incoming enquiry
+            flow.
           </p>
         </div>
 
@@ -550,44 +659,68 @@
             </div>
 
             <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">
-              <div style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.42rem 0.85rem;border-radius:var(--radius-pill);background:var(--accent-soft);border:1px solid rgba(42,110,84,0.22);font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-pistachio);">
+              <div
+                style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.42rem 0.85rem;border-radius:var(--radius-pill);background:var(--accent-soft);border:1px solid rgba(42,110,84,0.22);font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-pistachio);">
                 100 AI voice minutes included every month
               </div>
-              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">≈ ₹19.99/min equivalent · transparent pilot rate</span>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">≈ ₹19.99/min
+                equivalent · transparent pilot rate</span>
             </div>
 
             <ul class="pricing-features">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
                 Ananya AI voice assistant in Telugu-English
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
                 Automatic enquiry capture (name, phone, enquiry)
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
                 WhatsApp owner summary after each call
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
                 Callback reminders &amp; overdue queue
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
                 Full status tracking (New → Called → Visit → Joined)
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
                 Monthly enquiry &amp; follow-up report
               </li>
             </ul>
 
             <div class="pricing-footer">
-              <p class="pricing-note">Limited to pilot coaching centres &amp; schools. Additional minutes can be added as needed.</p>
+              <p class="pricing-note">Limited to pilot coaching centres &amp; schools. Additional minutes can be added
+                as needed.</p>
               <a href="#book-demo" class="btn btn-primary">
                 Book a Pilot Demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </a>
             </div>
           </div>
@@ -609,9 +742,13 @@
               <span>Can Ananya really speak both Telugu and English naturally?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p>Yes. Ananya is configured for everyday Telugu-English conversations used by parents and students—handling phrases like fee enquiries, hostel availability, bus routes, and demo class timings calmly and clearly.</p>
-            </div></div>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Yes. Ananya is configured for everyday Telugu-English conversations used by parents and
+                  students—handling phrases like fee enquiries, hostel availability, bus routes, and demo class timings
+                  calmly and clearly.</p>
+              </div>
+            </div>
           </div>
 
           <div class="faq-item">
@@ -619,9 +756,12 @@
               <span>Do we need to change our existing coaching centre phone number?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p>No. You can keep your current public number and forward unanswered, busy, or after-hours calls straight to Ananya so parents still reach the institute they know.</p>
-            </div></div>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>No. You can keep your current public number and forward unanswered, busy, or after-hours calls
+                  straight to Ananya so parents still reach the institute they know.</p>
+              </div>
+            </div>
           </div>
 
           <div class="faq-item">
@@ -629,19 +769,25 @@
               <span>What happens right after Ananya finishes a call?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p>The caller’s name, phone number, enquiry summary, and requested callback window are saved automatically to your dashboard. You also receive a concise WhatsApp summary so nothing sits buried in call logs.</p>
-            </div></div>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>The caller’s name, phone number, enquiry summary, and requested callback window are saved
+                  automatically to your dashboard. You also receive a concise WhatsApp summary so nothing sits buried in
+                  call logs.</p>
+              </div>
+            </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Is the dashboard currently showing real customer data?</span>
+              <span>Can we test AUBE before switching our main phone line?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p>No—the preview and demo login use clearly labeled sample data with realistic Indian parent enquiries so you can explore every interaction safely before connecting your own Google Sheets or live workflow.</p>
-            </div></div>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Yes. During your pilot walkthrough we show you how Ananya answers Telugu-English calls, saves enquiries, and delivers WhatsApp summaries—so you can evaluate everything safely before forwarding live parent calls.</p>
+              </div>
+            </div>
           </div>
 
           <div class="faq-item">
@@ -649,9 +795,13 @@
               <span>What is included in the ₹2,999 setup and ₹1,999/month pilot?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel"><div class="faq-panel-inner">
-              <p>Setup covers customizing Ananya’s greeting and enquiry prompts for your institute, configuring WhatsApp owner summaries, and preparing your dashboard. The monthly pilot includes 100 voice minutes, enquiry tracking, callback reminders, and the monthly report.</p>
-            </div></div>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Setup covers customizing Ananya’s greeting and enquiry prompts for your institute, configuring
+                  WhatsApp owner summaries, and preparing your dashboard. The monthly pilot includes 100 voice minutes,
+                  enquiry tracking, callback reminders, and the monthly report.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -666,21 +816,47 @@
           <span class="eyebrow">Book a demo</span>
           <h2 class="section-title">Hear Ananya answer like your own front desk.</h2>
           <p class="section-desc">
-            Leave your details below and we’ll schedule a short walkthrough tailored to your coaching centre, school, or business—no generic sales pitch.
+            Leave your details below and we’ll schedule a short walkthrough tailored to your coaching centre, school, or
+            business—no generic sales pitch.
           </p>
 
           <ul class="demo-points">
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
               <span>Live Telugu-English call walkthrough customized with your institute name</span>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
               <span>Preview the WhatsApp summary format sent directly to owners</span>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-              <span>Questions anytime on Instagram <a href="https://instagram.com/aubeai" target="_blank" rel="noopener noreferrer" class="accent-text">@aubeai</a></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
+              <span>Questions anytime on Instagram <a href="https://instagram.com/aubeai" target="_blank"
+                  rel="noopener noreferrer" class="accent-text">@aubeai</a></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call / WhatsApp help: <a href="tel:+918125222620" class="accent-text"><strong>+91 81252 22620</strong></a> · <a href="https://wa.me/918125222620" target="_blank" rel="noopener noreferrer" class="accent-text">WhatsApp</a></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+              <span>Email: <a href="mailto:aubeai3336@gmail.com" class="accent-text">aubeai3336@gmail.com</a></span>
             </li>
           </ul>
         </div>
@@ -689,14 +865,23 @@
           <form class="demo-form" id="demoBookingForm" novalidate>
             <div class="field">
               <label for="demoName">Your name</label>
-              <input class="input" type="text" id="demoName" name="name" placeholder="e.g., Srinivas Reddy" autocomplete="name" required />
+              <input class="input" type="text" id="demoName" name="name" placeholder="e.g., Srinivas Reddy"
+                autocomplete="name" required />
               <span class="field-error" id="errName" role="alert"></span>
             </div>
 
             <div class="field">
               <label for="demoPhone">Phone number</label>
-              <input class="input" type="tel" id="demoPhone" name="phone" placeholder="e.g., 98480 41276" autocomplete="tel" required />
+              <input class="input" type="tel" id="demoPhone" name="phone" placeholder="e.g., 98480 41276"
+                autocomplete="tel" required />
               <span class="field-error" id="errPhone" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="demoEmail">Email address</label>
+              <input class="input" type="email" id="demoEmail" name="email" placeholder="e.g., you@school.com"
+                autocomplete="email" required />
+              <span class="field-error" id="errEmail" role="alert"></span>
             </div>
 
             <div class="field">
@@ -713,41 +898,36 @@
               <span class="field-error" id="errBusiness" role="alert"></span>
             </div>
 
-            <div class="field">
-              <label for="demoTime">Preferred demo time</label>
-              <select class="select" id="demoTime" name="preferredTime" required>
-                <option value="">Choose a slot</option>
-                <option value="Morning (10:00 AM – 12:30 PM)">Morning (10:00 AM – 12:30 PM)</option>
-                <option value="Afternoon (1:30 PM – 4:00 PM)">Afternoon (1:30 PM – 4:00 PM)</option>
-                <option value="Evening (4:30 PM – 7:00 PM)">Evening (4:30 PM – 7:00 PM)</option>
-                <option value="Weekend walkthrough">Weekend walkthrough</option>
-              </select>
-              <span class="field-error" id="errTime" role="alert"></span>
-            </div>
+            <div id="demoFormError" class="field--full" hidden role="alert" style="padding:0.8rem 0.95rem;border-radius:var(--radius-sm);background:var(--status-overdue-bg);border:1px solid var(--status-overdue-border);color:var(--status-overdue);font-size:0.85rem;line-height:1.45;"></div>
 
             <div class="field--full" style="margin-top:0.4rem;">
               <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="demoSubmitBtn">
-                Request Demo Walkthrough
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                Request Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </button>
               <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);text-align:center;">
-                Demo mode saves your request locally. Connect your n8n webhook in <code style="font-family:var(--font-mono);color:var(--text-secondary);">config.js</code> for live submissions.
+                Your details will be sent securely to the AUBE team.
               </p>
             </div>
           </form>
 
           <div class="demo-confirmation" id="demoConfirmation" hidden aria-live="polite">
             <div class="confirm-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
             </div>
-            <h3>Demo request received.</h3>
-            <p style="color:var(--text-secondary);max-width:380px;font-size:0.93rem;">
-              Thank you! We’ve recorded your walkthrough request. Our team will reach out during your preferred time slot.
+            <h3>Demo request sent.</h3>
+            <p id="confirmMessage" style="color:var(--text-secondary);max-width:400px;font-size:0.93rem;">
+              Thank you! Your request has been sent to the AUBE team. We will contact you shortly to schedule your demo.
             </p>
             <div class="confirm-summary" id="confirmSummary"></div>
-            <div style="display:flex;gap:0.7rem;flex-wrap:wrap;justify-content:center;margin-top:0.4rem;">
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
               <button type="button" class="btn btn-secondary btn-sm" id="bookAnotherBtn">Submit another request</button>
-              <a href="login.html" class="btn btn-primary btn-sm">Explore Demo Dashboard</a>
             </div>
           </div>
         </div>
@@ -772,12 +952,19 @@
         <div class="footer-links">
           <a href="#how-it-works">How it works</a>
           <a href="#hear-a-call">Voices</a>
-          <a href="login.html">Dashboard</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="login.html">Owner Login</a>
-          <a href="https://instagram.com/aubeai" target="_blank" rel="noopener noreferrer" class="ig-pill" aria-label="Follow AUBE on Instagram @aubeai">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <a href="tel:+918125222620">Call: 8125222620</a>
+          <a href="https://wa.me/918125222620" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="mailto:aubeai3336@gmail.com">aubeai3336@gmail.com</a>
+          <a href="https://instagram.com/aubeai" target="_blank" rel="noopener noreferrer" class="ig-pill"
+            aria-label="Follow AUBE on Instagram @aubeai">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
             @aubeai
           </a>
         </div>
@@ -797,4 +984,5 @@
   <script src="app.js"></script>
   <script src="motion.js"></script>
 </body>
+
 </html>

@@ -427,25 +427,55 @@
     if (inputEl) inputEl.classList.toggle("input--error", Boolean(message));
   }
 
+  function normalizeIndianMobile(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits) ? digits : "";
+  }
+
+  let isSubmittingBooking = false;
+
   if (form) {
+    const formErrorBanner = document.getElementById("demoFormError");
+    const submitBtn = document.getElementById("demoSubmitBtn");
+    const defaultBtnHtml = `Request Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+    const hideFormError = () => {
+      if (formErrorBanner) {
+        formErrorBanner.textContent = "";
+        formErrorBanner.hidden = true;
+      }
+    };
+
+    const showFormError = (msg) => {
+      if (formErrorBanner) {
+        formErrorBanner.textContent = msg;
+        formErrorBanner.hidden = false;
+      }
+    };
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmittingBooking) return; // Prevent duplicate double-click submissions
+
+      hideFormError();
 
       const nameEl = document.getElementById("demoName");
       const phoneEl = document.getElementById("demoPhone");
+      const emailEl = document.getElementById("demoEmail");
       const businessEl = document.getElementById("demoBusiness");
-      const timeEl = document.getElementById("demoTime");
 
       const errName = document.getElementById("errName");
       const errPhone = document.getElementById("errPhone");
+      const errEmail = document.getElementById("errEmail");
       const errBusiness = document.getElementById("errBusiness");
-      const errTime = document.getElementById("errTime");
 
       const name = nameEl.value.trim();
-      const phone = phoneEl.value.trim();
-      const digits = phone.replace(/\D/g, "");
+      const rawPhone = phoneEl.value.trim();
+      const validMobile = normalizeIndianMobile(rawPhone);
+      const email = emailEl.value.trim();
       const businessType = businessEl.value;
-      const preferredTime = timeEl.value;
 
       let valid = true;
 
@@ -456,25 +486,25 @@
         setFieldError(nameEl, errName, "");
       }
 
-      if (digits.length < 10 || digits.length > 13) {
-        setFieldError(phoneEl, errPhone, "Enter a valid 10-digit phone number.");
+      if (!validMobile) {
+        setFieldError(phoneEl, errPhone, "Enter a valid 10-digit Indian mobile number.");
         valid = false;
       } else {
         setFieldError(phoneEl, errPhone, "");
       }
 
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(emailEl, errEmail, "Enter a valid email address.");
+        valid = false;
+      } else {
+        setFieldError(emailEl, errEmail, "");
+      }
+
       if (!businessType) {
-        setFieldError(businessEl, errBusiness, "Select your business type.");
+        setFieldError(businessEl, errBusiness, "Please select your business type.");
         valid = false;
       } else {
         setFieldError(businessEl, errBusiness, "");
-      }
-
-      if (!preferredTime) {
-        setFieldError(timeEl, errTime, "Choose a preferred demo time.");
-        valid = false;
-      } else {
-        setFieldError(timeEl, errTime, "");
       }
 
       if (!valid) {
@@ -482,49 +512,74 @@
         return;
       }
 
-      const submitBtn = document.getElementById("demoSubmitBtn");
+      isSubmittingBooking = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting…";
+        submitBtn.textContent = "Sending...";
       }
 
       try {
         const res = await window.submitDemoBooking({
           name,
-          phone,
+          phone: `+91 ${validMobile}`,
+          email,
           businessType,
-          preferredTime,
         });
 
         if (res && res.ok) {
+          form.reset();
+          hideFormError();
           form.hidden = true;
           confirmation.hidden = false;
+
+          const msgEl = document.getElementById("confirmMessage");
+          if (msgEl) {
+            msgEl.textContent =
+              "Thank you! Your demo request has been sent to the AUBE team. We will contact you shortly to schedule your demo.";
+          }
+
           confirmSummary.innerHTML = `
             <div><span>Name</span><strong>${escapeHtml(res.entry.name)}</strong></div>
             <div><span>Phone</span><strong style="font-family:var(--font-mono);font-size:0.82rem;">${escapeHtml(res.entry.phone)}</strong></div>
+            <div><span>Email</span><strong style="font-size:0.82rem;word-break:break-word;">${escapeHtml(res.entry.email)}</strong></div>
             <div><span>Business Type</span><strong>${escapeHtml(res.entry.businessType)}</strong></div>
-            <div><span>Preferred Slot</span><strong>${escapeHtml(res.entry.preferredTime)}</strong></div>
+            <div style="grid-column:1 / -1;"><span>Submitted At</span><strong style="font-family:var(--font-mono);font-size:0.78rem;">${escapeHtml(res.entry.submittedAt)}</strong></div>
           `;
-          showToast("Demo request saved! We’ll reach out soon.");
+          showToast("Demo request sent successfully!");
+        } else {
+          // Do NOT clear entered details when sending fails
+          const errText =
+            (res && res.error) ||
+            "Could not send your request right now. Please try again.";
+          showFormError(errText);
+          showToast(errText, true);
         }
+      } catch (err) {
+        const fallbackMsg =
+          "Unable to send your request right now. Please check your connection and try again.";
+        showFormError(fallbackMsg);
+        showToast(fallbackMsg, true);
       } finally {
+        isSubmittingBooking = false;
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `Request Demo Walkthrough <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+          submitBtn.innerHTML = defaultBtnHtml;
         }
       }
     });
 
-    ["demoName", "demoPhone", "demoBusiness", "demoTime"].forEach((id) => {
+    ["demoName", "demoPhone", "demoEmail", "demoBusiness"].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener("input", () => {
         el.classList.remove("input--error");
+        hideFormError();
         const err = el.parentElement?.querySelector(".field-error");
         if (err) err.textContent = "";
       });
       el.addEventListener("change", () => {
         el.classList.remove("input--error");
+        hideFormError();
         const err = el.parentElement?.querySelector(".field-error");
         if (err) err.textContent = "";
       });

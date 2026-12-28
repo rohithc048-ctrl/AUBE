@@ -784,7 +784,6 @@ p {
 html.intro-pending,
 html.intro-pending body {
   overflow: hidden !important;
-  height: 100%;
   background: #ffffff;
 }
 
@@ -801,6 +800,14 @@ html.intro-pending.intro-glow-on .aube-intro-glow {
 html.intro-pending.intro-fading .aube-intro-backdrop {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Hide #aubeWordmark at its native top-left slot BEFORE motion.js places it dead-center
+   (prevents any brief frame-0 flash at top-left before the center reveal begins!) */
+html.intro-pending:not(.intro-ready) #aubeWordmark {
+  opacity: 0 !important;
+  clip-path: inset(-0.25em 100% -0.35em -0.1em) !important;
+  visibility: hidden !important;
 }
 
 /* Keep the real navbar above the white curtain so the EXACT same logo travels seamlessly */
@@ -917,10 +924,9 @@ html.m-page-leaving body {
   pointer-events: none;
 }
 
-/* Smooth GPU layer for spider-web cursor parallax */
+/* Smooth GPU layer for spider-web parallax (no CSS transition fighting rAF!) */
 .dawn-grid-bg {
   will-change: transform;
-  transition: transform 80ms linear;
 }
 
 /* Letter-by-letter left-to-right typing reveal (descender-safe!) */
@@ -938,11 +944,10 @@ html.m-page-leaving body {
   opacity: 0;
   transform: translate3d(-4px, 0, 0);
   transition:
-    opacity 120ms ease-out,
-    transform 160ms var(--ease-out),
+    opacity 140ms ease-out,
+    transform 180ms var(--ease-out),
     color 180ms ease;
-  transition-delay: calc(var(--ci, 0) * var(--step-ms, 26ms));
-  will-change: opacity, transform;
+  transition-delay: calc(var(--ci, 0) * var(--step-ms, 24ms));
 }
 
 .m-split-heading.m-letters-in .m-char {

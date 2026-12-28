@@ -313,36 +313,180 @@
 
   /**
    * Demo booking submission (landing page).
-   * Stores locally in demo mode and sends to n8nDemoWebhookUrl if configured.
+   * Automatically sends the formatted email in the background to
+   * AUBE_CONFIG.emailDelivery.destinationEmail (aubeai3336@gmail.com).
+   * Supports "web3forms" (recommended), "formsubmit", or "webhook" (n8n + Gmail).
+   * Never reports success unless the endpoint actually succeeds.
    */
   async function submitDemoBooking(payload) {
+    const contact = window.AUBE_CONFIG?.contact || {};
+    const delivery = window.AUBE_CONFIG?.emailDelivery || {};
+    const targetEmail =
+      delivery.destinationEmail || contact.email || "aubeai3336@gmail.com";
+    const provider = String(delivery.provider || "web3forms").toLowerCase();
+    const webhookUrl = window.AUBE_CONFIG?.integrations?.n8nDemoWebhookUrl;
+
+    const now = new Date();
+    const submittedAtIST =
+      now.toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      }) + " IST";
+
     const entry = {
-      id: `DEMO-${Date.now().toString().slice(-5)}`,
       name: String(payload.name || "").trim(),
       phone: String(payload.phone || "").trim(),
+      email: String(payload.email || "").trim(),
       businessType: String(payload.businessType || "").trim(),
-      preferredTime: String(payload.preferredTime || "").trim(),
-      submittedAt: new Date().toISOString(),
+      submittedAt: submittedAtIST,
     };
 
-    const existing = safeReadJSON(STORAGE_KEYS.bookings, []);
-    existing.unshift(entry);
-    safeWriteJSON(STORAGE_KEYS.bookings, existing.slice(0, 20));
+    const subject = `New AUBE Demo Request — ${entry.name} — ${entry.businessType}`;
+    const emailBody = [
+      "New demo request received from the AUBE website.",
+      "",
+      `Name: ${entry.name}`,
+      `Phone Number: ${entry.phone}`,
+      `Email Address: ${entry.email}`,
+      `Business Type: ${entry.businessType}`,
+      `Submitted At: ${entry.submittedAt}`,
+      "",
+      "Please contact the customer and schedule the demo.",
+    ].join("\n");
 
-    const webhookUrl = window.AUBE_CONFIG?.integrations?.n8nDemoWebhookUrl;
-    if (webhookUrl) {
+    // 1. Custom n8n / backend webhook (used if provider === "webhook" or URL configured)
+    if (provider === "webhook" || webhookUrl) {
+      if (!webhookUrl) {
+        return {
+          ok: false,
+          error:
+            "Webhook endpoint is not configured yet. Add n8nDemoWebhookUrl in config.js or switch emailDelivery.provider to \"web3forms\".",
+        };
+      }
       try {
-        await fetch(webhookUrl, {
+        const res = await fetch(webhookUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(entry),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            to: targetEmail,
+            subject,
+            body: emailBody,
+            ...entry,
+          }),
         });
-      } catch (err) {
-        console.warn("[AUBE] Demo webhook request failed; saved locally:", err);
+        if (!res.ok) {
+          return {
+            ok: false,
+            error: "Could not send your demo request right now. Please try again in a moment.",
+          };
+        }
+        return { ok: true, entry, subject, emailBody };
+      } catch {
+        return {
+          ok: false,
+          error: "Network error while sending your request. Please check your connection and try again.",
+        };
       }
     }
 
-    return { ok: true, entry };
+    // 2. Web3Forms (recommended static-site email service — public access key only)
+    if (provider === "web3forms") {
+      const accessKey = String(delivery.web3FormsAccessKey || "").trim();
+      if (!accessKey) {
+        return {
+          ok: false,
+          needsKey: true,
+          error:
+            "Demo booking email is almost ready — please add your Web3Forms access key in config.js (emailDelivery.web3FormsAccessKey) to activate delivery to aubeai3336@gmail.com.",
+        };
+      }
+
+      const web3Url = delivery.web3FormsEndpoint || "https://api.web3forms.com/submit";
+      try {
+        const res = await fetch(web3Url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject,
+            from_name: "AUBE Website",
+            replyto: entry.email,
+            name: entry.name,
+            phone: entry.phone,
+            email: entry.email,
+            business_type: entry.businessType,
+            submitted_at: entry.submittedAt,
+            message: emailBody,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success !== true) {
+          return {
+            ok: false,
+            error:
+              data.message ||
+              "We could not send your request right now. Please try again in a moment.",
+          };
+        }
+
+        return { ok: true, entry, subject, emailBody };
+      } catch {
+        return {
+          ok: false,
+          error: "Unable to send your request right now. Please check your internet connection and try again.",
+        };
+      }
+    }
+
+    // 3. FormSubmit fallback (zero key, requires one-time inbox activation)
+    const formSubmitUrl =
+      delivery.formSubmitEndpoint || `https://formsubmit.co/ajax/${targetEmail}`;
+    try {
+      const res = await fetch(formSubmitUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: "box",
+          _replyto: entry.email,
+          _captcha: "false",
+          message: emailBody,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      const msg = String(data.message || "");
+      const isSuccess =
+        res.ok && (data.success === true || data.success === "true");
+
+      if (!isSuccess) {
+        const needsActivation = /activate|confirm|verification/i.test(msg);
+        return {
+          ok: false,
+          needsActivation,
+          error: needsActivation
+            ? "Email delivery is waiting for one-time activation. Please confirm the activation email in aubeai3336@gmail.com, then submit again."
+            : "The email service could not send your request right now. Please try again shortly.",
+        };
+      }
+
+      return { ok: true, entry, subject, emailBody };
+    } catch {
+      return {
+        ok: false,
+        error: "Unable to send your request right now. Please check your internet connection and try again.",
+      };
+    }
   }
 
   const api = {

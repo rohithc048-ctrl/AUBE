@@ -4,19 +4,17 @@
 
 > **No enquiry is forgotten.**
 
-## Pages
-- **`index.html`** — Landing page with pure-white left-to-right opening animation, Telugu-English-Hindi cycling greeting pill, interactive scenario builder, sample call preview, features, industry tabs, pilot pricing, FAQ, and validated demo booking form.
-- **`login.html`** — Owner login page with presentation demo credentials (`owner@aubeai.in` / `aube-demo-2026`, editable in `config.js`). Structured for future Firebase Authentication.
-- **`dashboard.html`** — Owner SaaS dashboard with 6 KPI cards, enquiry pipeline table, search, status filters, detail slide-over drawer, callback priority queues, visits/joined views, call recording player (`/sample-call-audio.mp3` fallback + transcript preview), sample monthly reports, CSV export, and settings.
+## Overview
+- **`index.html`** — Public AUBE website featuring a pure-white left-to-right opening animation, Telugu-English-Hindi cycling greeting pill, interactive scenario builder, sample call & transcript preview, capabilities, industry tabs, pilot pricing (`₹2,999` setup · `₹1,999/month`, `100 minutes included`), FAQ, and validated demo booking form.
+- **`config.js`** — Editable configuration for branding, theme colours, pricing, sample call transcript, and future Google Sheets / n8n webhook URLs.
+- **`data-service.js`** — Demo booking submission helper (`submitDemoBooking()`), ready to connect to your live n8n webhook.
+- **`motion.js`** — Pure-white single-element `playAubeIntro()` opening, left-to-right heading typing, cursor/touch letter wave, spider-web parallax, magnetic buttons, and scroll progress bar.
 
 ## Run Locally
 ```bash
 node server.js
 ```
-Open:
-- Landing Page: `http://localhost:4173/index.html`
-- Owner Login: `http://localhost:4173/login.html`
-- Owner Dashboard: `http://localhost:4173/dashboard.html`
+Open: `http://localhost:4173/index.html`
 
-## Configuration
-All editable brand tokens, demo credentials, pricing, sample enquiries, call transcript, and future Google Sheets / n8n webhook URLs live in **`config.js`**.
+## Contact
+Instagram: **@aubeai**
