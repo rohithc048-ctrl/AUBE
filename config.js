@@ -83,7 +83,7 @@
       provider: "web3forms", // "web3forms" | "formsubmit" | "webhook"
       destinationEmail: "aubeai3336@gmail.com",
       web3FormsEndpoint: "https://api.web3forms.com/submit",
-      web3FormsAccessKey: "87c8f58d-3489-482c-803d-1024e72783c9",
+      web3FormsAccessKey: "7da40f6e-7e28-4c49-80ac-d1e135a21c9b",
       formSubmitEndpoint: "https://formsubmit.co/ajax/aubeai3336@gmail.com",
     },
 
