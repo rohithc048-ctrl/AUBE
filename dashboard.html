@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AUBE Owner Workspace</title>
+  <link rel="icon" type="image/png" href="assets/aube-logo-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dawn-grid-bg" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dash-shell">
+    <!-- ── Left Sidebar ───────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="aube-brand" aria-label="AUBE home">
+          <span class="aube-wordmark aube-wordmark--nav" style="font-size:1.08rem;">A<span class="u-glow">U</span>BE</span>
+        </a>
+        <button class="sidebar-close" id="sidebarCloseBtn" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <span class="sidebar-section-label">Workspace</span>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="enquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Enquiries</span>
+          <span class="nav-badge" id="navTotalBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="callbacks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>Callback Pending</span>
+          <span class="nav-badge nav-badge--alert" id="navCallbackBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="visits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Visits</span>
+          <span class="nav-badge" id="navVisitsBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="joined">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <span>Joined</span>
+          <span class="nav-badge" id="navJoinedBadge">0</span>
+        </button>
+      </nav>
+
+      <span class="sidebar-section-label">Intelligence</span>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item" data-view="recordings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+          <span>Call Recordings</span>
+        </button>
+        <button type="button" class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+          <span>Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="assistant-status-card">
+          <div class="assistant-status-top">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Ananya AI · Ready
+          </div>
+          <div class="assistant-status-sub">Telugu-English · Sample Demo Mode</div>
+        </div>
+        <a href="index.html" class="nav-item" style="font-size:0.82rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Back to Website</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ── Main Content Area ──────────────────────────────────────── -->
+    <div class="dash-main">
+      <header class="topbar">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="globalSearchInput" placeholder="Search name, phone or enquiry…" aria-label="Search enquiries" />
+          <span class="kbd-hint" aria-hidden="true">/</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="business-pill" id="topbarBusinessName">Sri Chaitanya Vision Academy</span>
+          <div class="owner-profile" title="Signed-in owner">
+            <span class="owner-avatar" id="ownerAvatarInitials">RR</span>
+            <span class="owner-name-label" id="topbarOwnerName">Raghavendra Rao</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn" aria-label="Log out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+            <span class="logout-text">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section class="view-panel is-active" id="view-dashboard" aria-labelledby="dashHeading">
+          <div class="view-header">
+            <div>
+              <span class="demo-ribbon">Sample Demo Data · Local Storage</span>
+              <h1 class="view-title" id="dashHeading" style="margin-top:0.55rem;">Good evening, <span id="greetingName">Raghavendra</span></h1>
+              <p class="view-subtitle" id="todayDateLabel">No enquiry is forgotten — here’s your live pipeline snapshot.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="quickCallbacksBtn">View Pending Callbacks</button>
+              <button type="button" class="btn btn-primary btn-sm" id="quickRecordingsBtn">Play Sample Call</button>
+            </div>
+          </div>
+
+          <!-- 6 KPI Cards -->
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <!-- Mini Pipeline Strip -->
+          <div class="pipeline-strip" id="pipelineStrip"></div>
+
+          <!-- Main Enquiry Table -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Recent Enquiries</h2>
+              </div>
+              <div class="filter-toolbar" style="width:auto;flex:1;justify-content:flex-end;">
+                <div class="filter-chips" id="overviewStatusChips" role="tablist" aria-label="Filter enquiries by status"></div>
+              </div>
+            </div>
+            <div id="overviewTableContainer"></div>
+          </div>
+
+          <!-- Priority Callbacks + Latest WhatsApp Summary -->
+          <div class="overview-bottom-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Priority Callbacks</h2>
+                <button type="button" class="btn btn-ghost btn-xs" id="seeAllCbBtn">Open full queue →</button>
+              </div>
+              <div class="panel-body">
+                <div class="mini-callback-list" id="overviewPriorityCallbacks"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Latest WhatsApp Summary</h2>
+                <span class="status-badge status-badge--joined">Sent</span>
+              </div>
+              <div class="panel-body" id="overviewWhatsappPreview"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ENQUIRIES DIRECTORY -->
+        <section class="view-panel" id="view-enquiries" aria-labelledby="enquiriesHeading">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title" id="enquiriesHeading">All Enquiries</h1>
+              <p class="view-subtitle">Search, filter by stage, click any row to update status or schedule callbacks.</p>
+            </div>
+            <div class="view-actions">
+              <select class="select" id="sortSelect" aria-label="Sort enquiries" style="height:38px;min-height:38px;width:auto;font-size:0.83rem;">
+                <option value="newest">Sort: Newest first</option>
+                <option value="callback">Sort: Callback time</option>
+                <option value="name">Sort: Name (A–Z)</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn1">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="filter-toolbar">
+                <div class="filter-chips" id="allStatusChips"></div>
+                <div class="toolbar-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="enquiriesSearchInput" placeholder="Filter by name, phone, enquiry…" aria-label="Filter enquiries" />
+                </div>
+              </div>
+            </div>
+            <div id="allTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- 3. CALLBACK PENDING -->
+        <section class="view-panel" id="view-callbacks" aria-labelledby="callbacksHeading">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title" id="callbacksHeading">Callback Pending</h1>
+              <p class="view-subtitle">Overdue calls appear first so no promising parent waits too long.</p>
+            </div>
+            <div class="view-actions">
+              <span class="status-badge status-badge--overdue" id="overdueSummaryBadge">0 Overdue</span>
+              <span class="status-badge status-badge--visit" id="todaySummaryBadge">0 Today</span>
+              <span class="status-badge status-badge--called" id="upcomingSummaryBadge">0 Upcoming</span>
+            </div>
+          </div>
+
+          <div class="cb-groups" id="callbacksContainer"></div>
+        </section>
+
+        <!-- 4. VISITS -->
+        <section class="view-panel" id="view-visits" aria-labelledby="visitsHeading">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title" id="visitsHeading">Scheduled Visits</h1>
+              <p class="view-subtitle">Campus tours, demo classes, and warm parent meetings.</p>
+            </div>
+          </div>
+          <div id="visitsSummaryStrip" class="pipeline-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
+          <div id="visitsContainer" class="cb-grid"></div>
+        </section>
+
+        <!-- 5. JOINED -->
+        <section class="view-panel" id="view-joined" aria-labelledby="joinedHeading">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title" id="joinedHeading">Joined Enquiries</h1>
+              <p class="view-subtitle">Confirmed admissions tracked from first Ananya AI call to enrolment.</p>
+            </div>
+          </div>
+          <div id="joinedSummaryStrip" class="pipeline-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));"></div>
+          <div id="joinedContainer" class="cb-grid"></div>
+        </section>
+
+        <!-- 6. CALL RECORDINGS -->
+        <section class="view-panel" id="view-recordings" aria-labelledby="recordingsHeading">
+          <div class="view-header">
+            <div>
+              <span class="demo-ribbon">Sample Telugu-English Call</span>
+              <h1 class="view-title" id="recordingsHeading" style="margin-top:0.5rem;">Call Recordings</h1>
+              <p class="view-subtitle">Listen to Ananya’s recorded calls alongside the captured enquiry summary and transcript.</p>
+            </div>
+          </div>
+
+          <div class="recording-layout">
+            <div class="player-card" id="recordingPlayerCard"></div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Transcript Preview (Telugu-English)</h2>
+                <span class="status-badge status-badge--new">Click any line</span>
+              </div>
+              <div class="panel-body">
+                <div class="transcript-list" id="transcriptList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. REPORTS -->
+        <section class="view-panel" id="view-reports" aria-labelledby="reportsHeading">
+          <div class="view-header">
+            <div>
+              <span class="demo-ribbon">Sample / Demo Report Data</span>
+              <h1 class="view-title" id="reportsHeading" style="margin-top:0.5rem;">Monthly Reports</h1>
+              <p class="view-subtitle">Clear monthly overview of answered calls, completed callbacks, visits, and joined students.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn2">Download Enquiries CSV</button>
+            </div>
+          </div>
+
+          <div class="reports-kpi-grid" id="reportsKpiGrid"></div>
+
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Weekly Enquiries vs Callbacks</h2>
+                <div class="chart-legend">
+                  <span><i class="legend-dot" style="background:var(--accent-pistachio);"></i>Enquiries</span>
+                  <span><i class="legend-dot" style="background:var(--status-visit);"></i>Callbacks</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="bar-chart" id="weeklyBarChart"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Live Pipeline Conversion Funnel</h2>
+                <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">From current rows</span>
+              </div>
+              <div class="panel-body">
+                <div class="h-bar-list" id="funnelBarList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Enquiry Topics Breakdown</h2>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">Current sample dataset</span>
+            </div>
+            <div class="panel-body">
+              <div class="h-bar-list" id="categoryBarList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SETTINGS -->
+        <section class="view-panel" id="view-settings" aria-labelledby="settingsHeading">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title" id="settingsHeading">Workspace Settings</h1>
+              <p class="view-subtitle">Configure business identity, owner notifications, and demo data controls.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Business &amp; Notification Preferences</h2>
+              </div>
+              <div class="panel-body">
+                <form id="settingsForm" style="display:flex;flex-direction:column;gap:1.1rem;">
+                  <div class="field">
+                    <label for="setBusinessName">Business name</label>
+                    <input class="input" type="text" id="setBusinessName" required />
+                  </div>
+                  <div class="field">
+                    <label for="setOwnerName">Owner name</label>
+                    <input class="input" type="text" id="setOwnerName" required />
+                  </div>
+
+                  <div style="margin-top:0.2rem;">
+                    <div class="toggle-row">
+                      <div>
+                        <h4>WhatsApp owner summary</h4>
+                        <p>Send a concise enquiry summary after every completed Ananya call.</p>
+                      </div>
+                      <label class="toggle">
+                        <input type="checkbox" id="setWhatsappToggle" />
+                        <span class="toggle-track"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-row">
+                      <div>
+                        <h4>Callback reminders</h4>
+                        <p>Highlight overdue and same-day parent callbacks at the top of the queue.</p>
+                      </div>
+                      <label class="toggle">
+                        <input type="checkbox" id="setReminderToggle" />
+                        <span class="toggle-track"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;padding-top:0.4rem;">
+                    <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
+                    <span id="settingsSavedFlag" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-pistachio);" hidden>✓ Settings saved locally</span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Connection Readiness</h2>
+                </div>
+                <div class="panel-body">
+                  <div class="integration-row">
+                    <span>Data Source</span>
+                    <span class="status-badge status-badge--visit">Sample Data</span>
+                  </div>
+                  <div class="integration-row">
+                    <span>Google Sheets / n8n Webhook</span>
+                    <span class="status-badge status-badge--neutral">Ready in config.js</span>
+                  </div>
+                  <div class="integration-row">
+                    <span>Firebase Authentication</span>
+                    <span class="status-badge status-badge--neutral">Ready in auth.js</span>
+                  </div>
+                  <div class="integration-row">
+                    <span>Call Recording Audio Path</span>
+                    <code style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-pistachio);">/sample-call-audio.mp3</code>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Demo Data Management</h2>
+                </div>
+                <div class="panel-body" style="display:flex;flex-direction:column;gap:0.9rem;">
+                  <p style="font-size:0.86rem;color:var(--text-secondary);">
+                    Changes you make in this demo (status updates, completed callbacks, notes, settings) are saved in your browser’s localStorage. Reset anytime to restore the original sample dataset from <code style="font-family:var(--font-mono);color:var(--text-primary);">config.js</code>.
+                  </p>
+                  <div id="resetActionArea">
+                    <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+                  </div>
+                  <div id="resetConfirmArea" hidden style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                    <span style="font-size:0.82rem;color:var(--status-overdue);">Restore all sample enquiries?</span>
+                    <button type="button" class="btn btn-danger-ghost btn-xs" id="confirmResetBtn">Yes, reset now</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="cancelResetBtn">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ── Slide-over Enquiry Detail Drawer ─────────────────────────── -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <span id="drawerId" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">ENQ</span>
+          <span class="status-badge" id="drawerStatusBadge">New</span>
+        </div>
+        <h2 id="drawerName" style="margin-top:0.35rem;font-size:1.38rem;">Caller Name</h2>
+        <div style="margin-top:0.2rem;font-size:0.88rem;color:var(--text-secondary);" id="drawerEnquiry">Enquiry topic</div>
+      </div>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div class="info-grid-2">
+        <div class="meta-tile">
+          <span>Phone</span>
+          <strong id="drawerPhone" style="font-family:var(--font-mono);font-size:0.82rem;"></strong>
+        </div>
+        <div class="meta-tile">
+          <span>Student / Batch</span>
+          <strong id="drawerClass"></strong>
+        </div>
+        <div class="meta-tile">
+          <span>Source</span>
+          <strong id="drawerSource"></strong>
+        </div>
+        <div class="meta-tile">
+          <span>Call Duration</span>
+          <strong id="drawerDuration" style="font-family:var(--font-mono);"></strong>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+        <a id="drawerCallLink" href="tel:" class="btn btn-primary btn-sm">Call Parent</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="drawerCopyPhoneBtn">Copy Phone</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="drawerCompleteCbBtn">Mark Callback Done</button>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Pipeline Status (New → Called → Visit → Joined)</div>
+        <div class="status-stepper" id="drawerStatusStepper">
+          <button type="button" class="stepper-btn" data-status="New">New</button>
+          <button type="button" class="stepper-btn" data-status="Called">Called</button>
+          <button type="button" class="stepper-btn" data-status="Visit">Visit</button>
+          <button type="button" class="stepper-btn" data-status="Joined">Joined</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="drawerCallbackInput">Callback Time</label>
+        <div style="display:flex;gap:0.5rem;">
+          <input class="input" type="datetime-local" id="drawerCallbackInput" />
+          <button type="button" class="btn btn-secondary btn-sm" id="drawerSaveCbBtn" style="height:44px;">Update</button>
+        </div>
+        <span id="drawerCbStatusHint" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);"></span>
+      </div>
+
+      <div class="field">
+        <label for="drawerResultInput">Result / Outcome</label>
+        <input class="input" type="text" id="drawerResultInput" placeholder="e.g., Interested — send brochure" />
+      </div>
+
+      <div class="field">
+        <label for="drawerNotesInput">Owner / Counsellor Notes</label>
+        <textarea class="textarea" id="drawerNotesInput" placeholder="Add call summary or next follow-up context…"></textarea>
+      </div>
+
+      <div class="wa-summary-card">
+        <div class="wa-summary-header">
+          <span>WhatsApp Owner Summary</span>
+          <span>Delivered</span>
+        </div>
+        <div id="drawerWhatsappText"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-ghost btn-sm" id="drawerCancelBtn">Close</button>
+      <button type="button" class="btn btn-primary btn-sm" id="drawerSaveDetailsBtn">Save Notes &amp; Result</button>
+    </div>
+  </aside>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="data-service.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

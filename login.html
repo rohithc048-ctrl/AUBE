@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Login — AUBE</title>
+  <meta name="description" content="Sign in to the AUBE Owner Dashboard demo workspace." />
+  <link rel="icon" type="image/png" href="assets/aube-logo-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="dawn-grid-bg" aria-hidden="true"></div>
+  <div class="login-ambient" aria-hidden="true"></div>
+
+  <div class="login-page">
+    <!-- Left Brand Column -->
+    <aside class="login-brand-panel">
+      <a href="index.html" class="aube-brand" aria-label="Back to AUBE website">
+        <span class="aube-wordmark aube-wordmark--nav" style="font-size:1.55rem;">A<span class="u-glow">U</span>BE</span>
+      </a>
+
+      <div class="login-headline-block">
+        <span class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Owner Workspace
+        </span>
+        <h1>No enquiry is <span style="color:var(--accent-pistachio);">forgotten.</span></h1>
+        <p>
+          Review every Telugu-English call answered by Ananya, clear overdue callbacks, track scheduled visits, and stay connected to admissions in one calm dashboard.
+        </p>
+
+        <div class="login-preview-pill">
+          <div class="login-preview-row">
+            <span>Voice Assistant</span>
+            <strong>Ananya • Ready</strong>
+          </div>
+          <div class="login-preview-row">
+            <span>Language Mode</span>
+            <strong>Telugu-English</strong>
+          </div>
+          <div class="login-preview-row">
+            <span>Auth Mode</span>
+            <strong>Demo Session (Firebase-ready)</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand-footer">
+        <a href="index.html" style="color:var(--text-secondary);">← Back to website</a>
+        <span>@aubeai</span>
+      </div>
+    </aside>
+
+    <!-- Right Sign-in Form Column -->
+    <main class="login-form-panel">
+      <div style="width:100%;max-width:440px;">
+        <div class="login-mobile-brand">
+          <a href="index.html" class="aube-brand" aria-label="Back to AUBE website">
+            <span class="aube-wordmark aube-wordmark--nav">A<span class="u-glow">U</span>BE</span>
+          </a>
+          <a href="index.html" class="btn btn-ghost btn-sm">← Home</a>
+        </div>
+
+        <section class="login-card" id="loginCard" aria-labelledby="loginTitle">
+          <div class="login-card-head">
+            <h2 id="loginTitle">Owner Login</h2>
+            <p>Sign in to open the AUBE enquiry dashboard.</p>
+          </div>
+
+          <div class="login-error" id="loginError" role="alert" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span id="loginErrorText">Invalid credentials.</span>
+          </div>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <input class="input" type="email" id="loginEmail" name="email" placeholder="owner@aubeai.in" autocomplete="username" required />
+            </div>
+
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <div class="password-wrap">
+                <input class="input" type="password" id="loginPassword" name="password" placeholder="Enter password" autocomplete="current-password" required />
+                <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" aria-pressed="false">
+                  <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-meta-row">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Keep demo session active</span>
+              </label>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">PILOT v1</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.2rem;" id="loginSubmitBtn">
+              Sign in to Dashboard
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="login-divider">Presentation demo access</div>
+
+          <div class="demo-box" id="demoBox">
+            <div class="demo-creds">
+              <span>Email: <strong id="demoEmailLabel">owner@aubeai.in</strong></span>
+              <span>Password: <strong id="demoPassLabel">aube-demo-2026</strong></span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="demoQuickLoginBtn">
+              Use Demo Login &amp; Open Dashboard
+            </button>
+          </div>
+
+          <p class="login-security-note" id="demoNotice">
+            This demo login is for presentation purposes only and is not secure production authentication. Credentials live in <code style="font-family:var(--font-mono);color:var(--text-secondary);">config.js</code> and are structured for Firebase Authentication.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="motion.js"></script>
+  <script>
+    (function () {
+      const auth = window.AubeAuth;
+      const cfg = window.AUBE_CONFIG?.demoLogin || {};
+
+      const form = document.getElementById("loginForm");
+      const card = document.getElementById("loginCard");
+      const emailInput = document.getElementById("loginEmail");
+      const passInput = document.getElementById("loginPassword");
+      const rememberInput = document.getElementById("rememberMe");
+      const errorBox = document.getElementById("loginError");
+      const errorText = document.getElementById("loginErrorText");
+      const toggleBtn = document.getElementById("togglePasswordBtn");
+      const eyeIcon = document.getElementById("eyeIcon");
+      const quickBtn = document.getElementById("demoQuickLoginBtn");
+      const demoEmailLabel = document.getElementById("demoEmailLabel");
+      const demoPassLabel = document.getElementById("demoPassLabel");
+      const demoNotice = document.getElementById("demoNotice");
+
+      if (demoEmailLabel && cfg.email) demoEmailLabel.textContent = cfg.email;
+      if (demoPassLabel && cfg.password) demoPassLabel.textContent = cfg.password;
+      if (demoNotice && cfg.notice) demoNotice.textContent = cfg.notice;
+
+      function showError(msg) {
+        errorText.textContent = msg;
+        errorBox.hidden = false;
+        card.classList.remove("is-shaking");
+        void card.offsetWidth;
+        card.classList.add("is-shaking");
+      }
+
+      function clearError() {
+        errorBox.hidden = true;
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        toggleBtn.setAttribute("aria-pressed", String(isHidden));
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        eyeIcon.innerHTML = isHidden
+          ? '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>'
+          : '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+      });
+
+      [emailInput, passInput].forEach((input) => input.addEventListener("input", clearError));
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearError();
+        const result = auth.loginWithDemo(emailInput.value, passInput.value, rememberInput.checked);
+        if (!result.ok) {
+          showError(result.error);
+          return;
+        }
+        window.location.href = "dashboard.html";
+      });
+
+      quickBtn.addEventListener("click", () => {
+        clearError();
+        emailInput.value = cfg.email || "owner@aubeai.in";
+        passInput.value = cfg.password || "aube-demo-2026";
+        const result = auth.loginWithDemo(emailInput.value, passInput.value, rememberInput.checked);
+        if (result.ok) {
+          window.location.href = "dashboard.html";
+        } else {
+          showError(result.error);
+        }
+      });
+
+      // Notify clearly if redirected from protected dashboard route
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("redirect") === "dashboard" && !auth.getSession()) {
+        showError("Please sign in with the demo owner account to access the dashboard.");
+      }
+    })();
+  </script>
+</body>
+</html>
