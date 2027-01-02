@@ -101,6 +101,10 @@
 }
 
 /* ── Reset & Base ─────────────────────────────────────────────────── */
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
@@ -111,6 +115,8 @@ html {
   scroll-behavior: smooth;
   color-scheme: light;
   background-color: var(--bg-base);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -122,7 +128,10 @@ body {
   background-color: var(--bg-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  max-width: 100%;
   overflow-x: clip;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 img,
@@ -723,7 +732,7 @@ p {
    Reveals slowly L→R → holds 1.3s → glides 1.95s like butter to top-left navbar
    ========================================================================== */
 
-/* Minimal, elegant pure-typographic navbar wordmark (no icon) */
+/* Minimal, elegant pure-typographic navbar wordmark (no icon, no box) */
 .aube-wordmark--nav {
   font-family: var(--font-display);
   font-size: 1.26rem;
@@ -731,9 +740,12 @@ p {
   letter-spacing: 0.28em;
   line-height: 1;
   color: #111111;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
-  padding-right: 0;
+  padding: 0;
   transform-origin: center center;
   will-change: transform, clip-path;
   backface-visibility: hidden;
@@ -742,17 +754,19 @@ p {
 .aube-wordmark--nav .u-glow {
   color: #2f7d5f;
   text-shadow:
-    0 0 12px rgba(47, 125, 95, 0.30),
-    0 0 26px rgba(73, 166, 127, 0.16);
+    0 0 10px rgba(47, 125, 95, 0.24),
+    0 0 22px rgba(73, 166, 127, 0.12);
   transition: text-shadow 950ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Pure white opening backdrop — NEVER dark/black */
+/* Pure white opening backdrop — zero boxes, zero squares, zero shapes */
 .aube-intro-backdrop {
   position: fixed;
   inset: 0;
   z-index: 3000;
   background: #ffffff;
+  border: 0;
+  box-shadow: none;
   opacity: 0;
   pointer-events: none;
   display: none;
@@ -760,24 +774,12 @@ p {
   overflow: hidden;
 }
 
-/* Whisper-soft seaweed-green halo behind centered logo on pure white */
+/* Removed rectangular/oval div behind logo to guarantee zero green square on any screen */
 .aube-intro-glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(680px, 90vw);
-  height: min(360px, 50vh);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(47, 125, 95, 0.09) 0%,
-    rgba(73, 166, 127, 0.04) 45%,
-    transparent 74%
-  );
-  filter: blur(28px);
-  opacity: 0;
-  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 
 /* Active intro state (set pre-paint ONLY on first visit in session) */
@@ -810,6 +812,14 @@ html.intro-pending:not(.intro-ready) #aubeWordmark {
   visibility: hidden !important;
 }
 
+/* Also keep .aube-brand container itself completely borderless & transparent */
+.aube-brand,
+html.intro-pending .aube-brand {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
 /* Keep the real navbar above the white curtain so the EXACT same logo travels seamlessly */
 html.intro-pending .site-nav {
   position: sticky;
@@ -823,9 +833,8 @@ html.intro-pending .site-nav {
 html.intro-pending.intro-u-glow .aube-wordmark--nav .u-glow {
   color: #2f7d5f;
   text-shadow:
-    0 0 18px rgba(47, 125, 95, 0.56),
-    0 0 40px rgba(73, 166, 127, 0.34),
-    0 0 68px rgba(73, 166, 127, 0.16);
+    0 0 14px rgba(47, 125, 95, 0.36),
+    0 0 32px rgba(73, 166, 127, 0.18);
 }
 
 /* Smoothly hide nav siblings, announce bar & hero while logo reveals & travels */

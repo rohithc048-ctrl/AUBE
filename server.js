@@ -1,5 +1,5 @@
 /**
- * AUBE — Zero-Dependency Local Preview Server
+ * AUBE — Zero-Dependency Local Preview Server (with MP3 Range Seeking)
  * Usage: node server.js
  * Serves the current folder at http://localhost:4173
  */
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
   let safePath = path.normalize(rawUrl).replace(/^(\.\.[/\\])+/, "");
   if (safePath === "/" || safePath === "\\") safePath = "/index.html";
 
-  let filePath = path.join(ROOT, safePath);
+  const filePath = path.join(ROOT, safePath);
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403, { "Content-Type": "text/plain" });
     res.end("Forbidden");
@@ -47,8 +47,35 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(filePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const total = stats.size;
+    const range = req.headers.range;
+
+    // Support HTTP Range requests so HTML5 <audio> scrubbing & seeking work smoothly
+    if (range) {
+      const match = /bytes=(\d*)-(\d*)/.exec(range);
+      const start = match && match[1] ? Number(match[1]) : 0;
+      const end = match && match[2] ? Math.min(Number(match[2]), total - 1) : total - 1;
+      if (start >= total || start > end) {
+        res.writeHead(416, { "Content-Range": `bytes */${total}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        "Content-Type": contentType,
+        "Content-Range": `bytes ${start}-${end}/${total}`,
+        "Accept-Ranges": "bytes",
+        "Content-Length": end - start + 1,
+        "Cache-Control": "no-store",
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
     res.writeHead(200, {
-      "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+      "Content-Type": contentType,
+      "Content-Length": total,
+      "Accept-Ranges": "bytes",
       "Cache-Control": "no-store",
     });
     fs.createReadStream(filePath).pipe(res);

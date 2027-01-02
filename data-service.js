@@ -231,7 +231,7 @@
   function getSettings() {
     const cfg = window.AUBE_CONFIG || {};
     const defaults = {
-      businessName: cfg.businessName || "Sri Chaitanya Vision Academy",
+      businessName: cfg.businessName || "Your Institute Name",
       ownerName: cfg.ownerName || "Raghavendra Rao",
       whatsappSummary: true,
       callbackReminders: true,
@@ -313,18 +313,30 @@
 
   /**
    * Demo booking submission (landing page).
-   * Automatically sends the formatted email in the background to
-   * AUBE_CONFIG.emailDelivery.destinationEmail (aubeai3336@gmail.com).
-   * Supports "web3forms" (recommended), "formsubmit", or "webhook" (n8n + Gmail).
-   * Never reports success unless the endpoint actually succeeds.
+   * Sends a POST request with JSON payload { name, phone, email, businessType }
+   * to the n8n webhook configured in config.js (demoWebhookUrl).
+   * Never reports success unless n8n returns a successful HTTP 2xx response.
    */
   async function submitDemoBooking(payload) {
-    const contact = window.AUBE_CONFIG?.contact || {};
-    const delivery = window.AUBE_CONFIG?.emailDelivery || {};
-    const targetEmail =
-      delivery.destinationEmail || contact.email || "aubeai3336@gmail.com";
-    const provider = String(delivery.provider || "web3forms").toLowerCase();
-    const webhookUrl = window.AUBE_CONFIG?.integrations?.n8nDemoWebhookUrl;
+    const cfg = window.AUBE_CONFIG || {};
+    const webhookUrl = String(
+      cfg.demoWebhookUrl || cfg.integrations?.n8nDemoBookingWebhookUrl || ""
+    ).trim();
+
+    if (!webhookUrl) {
+      return {
+        ok: false,
+        error:
+          "Demo webhook URL is not configured in config.js. Please contact the AUBE team directly.",
+      };
+    }
+
+    const body = {
+      name: String(payload.name || "").trim(),
+      phone: String(payload.phone || "").trim(),
+      email: String(payload.email || "").trim(),
+      businessType: String(payload.businessType || "").trim(),
+    };
 
     const now = new Date();
     const submittedAtIST =
@@ -339,152 +351,42 @@
         hour12: true,
       }) + " IST";
 
-    const entry = {
-      name: String(payload.name || "").trim(),
-      phone: String(payload.phone || "").trim(),
-      email: String(payload.email || "").trim(),
-      businessType: String(payload.businessType || "").trim(),
-      submittedAt: submittedAtIST,
-    };
-
-    const subject = `New AUBE Demo Request — ${entry.name} — ${entry.businessType}`;
-    const emailBody = [
-      "New demo request received from the AUBE website.",
-      "",
-      `Name: ${entry.name}`,
-      `Phone Number: ${entry.phone}`,
-      `Email Address: ${entry.email}`,
-      `Business Type: ${entry.businessType}`,
-      `Submitted At: ${entry.submittedAt}`,
-      "",
-      "Please contact the customer and schedule the demo.",
-    ].join("\n");
-
-    // 1. Custom n8n / backend webhook (used if provider === "webhook" or URL configured)
-    if (provider === "webhook" || webhookUrl) {
-      if (!webhookUrl) {
-        return {
-          ok: false,
-          error:
-            "Webhook endpoint is not configured yet. Add n8nDemoWebhookUrl in config.js or switch emailDelivery.provider to \"web3forms\".",
-        };
-      }
-      try {
-        const res = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            to: targetEmail,
-            subject,
-            body: emailBody,
-            ...entry,
-          }),
-        });
-        if (!res.ok) {
-          return {
-            ok: false,
-            error: "Could not send your demo request right now. Please try again in a moment.",
-          };
-        }
-        return { ok: true, entry, subject, emailBody };
-      } catch {
-        return {
-          ok: false,
-          error: "Network error while sending your request. Please check your connection and try again.",
-        };
-      }
-    }
-
-    // 2. Web3Forms (recommended static-site email service — public access key only)
-    if (provider === "web3forms") {
-      const accessKey = String(delivery.web3FormsAccessKey || "").trim();
-      if (!accessKey) {
-        return {
-          ok: false,
-          needsKey: true,
-          error:
-            "Demo booking email is almost ready — please add your Web3Forms access key in config.js (emailDelivery.web3FormsAccessKey) to activate delivery to aubeai3336@gmail.com.",
-        };
-      }
-
-      const web3Url = delivery.web3FormsEndpoint || "https://api.web3forms.com/submit";
-      try {
-        const res = await fetch(web3Url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: accessKey,
-            subject,
-            from_name: "AUBE Website",
-            replyto: entry.email,
-            name: entry.name,
-            phone: entry.phone,
-            email: entry.email,
-            business_type: entry.businessType,
-            submitted_at: entry.submittedAt,
-            message: emailBody,
-          }),
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success !== true) {
-          return {
-            ok: false,
-            error:
-              data.message ||
-              "We could not send your request right now. Please try again in a moment.",
-          };
-        }
-
-        return { ok: true, entry, subject, emailBody };
-      } catch {
-        return {
-          ok: false,
-          error: "Unable to send your request right now. Please check your internet connection and try again.",
-        };
-      }
-    }
-
-    // 3. FormSubmit fallback (zero key, requires one-time inbox activation)
-    const formSubmitUrl =
-      delivery.formSubmitEndpoint || `https://formsubmit.co/ajax/${targetEmail}`;
     try {
-      const res = await fetch(formSubmitUrl, {
+      const res = await fetch(webhookUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          _subject: subject,
-          _template: "box",
-          _replyto: entry.email,
-          _captcha: "false",
-          message: emailBody,
-        }),
+        body: JSON.stringify(body),
       });
 
-      const data = await res.json().catch(() => ({}));
-      const msg = String(data.message || "");
-      const isSuccess =
-        res.ok && (data.success === true || data.success === "true");
-
-      if (!isSuccess) {
-        const needsActivation = /activate|confirm|verification/i.test(msg);
-        return {
-          ok: false,
-          needsActivation,
-          error: needsActivation
-            ? "Email delivery is waiting for one-time activation. Please confirm the activation email in aubeai3336@gmail.com, then submit again."
-            : "The email service could not send your request right now. Please try again shortly.",
-        };
+      if (!res.ok) {
+        let errorMsg =
+          "Could not send your demo request right now. Please try again in a moment.";
+        const errData = await res.json().catch(() => null);
+        if (res.status === 404 && webhookUrl.includes("/webhook-test/")) {
+          errorMsg =
+            "The n8n test webhook is not currently listening (404). Activate the workflow in n8n and switch to the production /webhook/ URL, or click 'Listen for test event' in n8n.";
+        } else if (errData && errData.message) {
+          errorMsg = errData.message;
+        }
+        return { ok: false, status: res.status, error: errorMsg };
       }
 
-      return { ok: true, entry, subject, emailBody };
+      return {
+        ok: true,
+        status: res.status,
+        entry: {
+          ...body,
+          submittedAt: submittedAtIST,
+        },
+      };
     } catch {
       return {
         ok: false,
-        error: "Unable to send your request right now. Please check your internet connection and try again.",
+        error:
+          "Unable to send your request right now. Please check your internet connection and try again.",
       };
     }
   }

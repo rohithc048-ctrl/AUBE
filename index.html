@@ -3,10 +3,10 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AUBE — AI enquiry-tracking system. No enquiry is forgotten.</title>
   <meta name="description"
-    content="AUBE (pronounced Obb) is a premium AI enquiry-tracking system for coaching centres and schools. Ananya answers calls in Telugu-English, saves every enquiry, sends WhatsApp summaries, and tracks every follow-up." />
+    content="AUBE (pronounced Obb) helps schools, colleges, coaching centres and other organisations across India answer admission and enquiry calls in Telugu when the office line is busy or not answered." />
   <link rel="icon" type="image/png" href="assets/aube-logo-light.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,18 +29,15 @@
 </head>
 
 <body>
-  <!-- ── Pure-White Opening Curtain (exact navbar AUBE element travels above this) ── -->
-  <div class="aube-intro-backdrop" id="aubeIntroBackdrop" aria-hidden="true">
-    <div class="aube-intro-glow"></div>
-  </div>
+  <a href="#top" class="skip-link">Skip to main content</a>
 
+  <div class="aube-intro-backdrop" id="aubeIntroBackdrop" aria-hidden="true"></div>
   <div class="dawn-grid-bg" aria-hidden="true"></div>
 
-  <!-- ── Top Pilot Announcement Bar ───────────────────────────────── -->
+  <!-- ── Top Announcement Bar ─────────────────────────────────────── -->
   <div class="announce-bar" id="announceBar" role="region" aria-label="Pilot availability">
-    <span>Pilot open for coaching centres &amp; schools — <strong>₹2,999 setup · ₹1,999/month</strong> (100 mins
-      included)</span>
-    <a href="#book-demo" class="announce-cta">Book a Pilot →</a>
+    <span>Pilot open for schools, colleges and coaching centres — <strong>₹2,999 for 30 days</strong></span>
+    <a href="#pricing" class="announce-cta">See plans</a>
     <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss announcement">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
         stroke-linecap="round">
@@ -58,13 +55,15 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works" class="nav-link">How it works</a>
-        <a href="#hear-a-call" class="nav-link">Voices</a>
         <a href="#pricing" class="nav-link">Pricing</a>
         <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#team" class="nav-link">Team</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#book-demo" class="btn btn-primary btn-sm">Book a Demo</a>
+        <a data-config-phone-link href="tel:+918125222620" class="nav-phone-link"><span data-config-phone>+91 81252 22620</span></a>
+        <a href="#start-booking" class="btn btn-primary btn-sm">Start booking</a>
       </div>
 
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
@@ -79,21 +78,22 @@
 
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
     <a href="#how-it-works">How it works</a>
-    <a href="#hear-a-call">Voices</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+    <a data-config-phone-link href="tel:+918125222620"><span data-config-phone>+91 81252 22620</span></a>
     <div class="mobile-drawer-actions">
-      <a href="#book-demo" class="btn btn-primary btn-sm" style="grid-column: span 2;">Book a Demo</a>
+      <a href="#start-booking" class="btn btn-primary btn-sm" style="grid-column: span 2;">Start booking</a>
     </div>
   </nav>
 
   <main id="top">
-    <!-- ── Centered Outpero-Inspired Hero ─────────────────────────── -->
+    <!-- ── Hero Section ───────────────────────────────────────────── -->
     <section class="hero">
       <div class="hero-ambient" aria-hidden="true"></div>
       <div class="container hero-centered">
-        <!-- Voice Greeting Pill -->
-        <div class="voice-pill" aria-label="Ananya Telugu-English AI assistant preview">
+        <div class="voice-pill" aria-label="Anuradha Telugu AI assistant preview">
           <span class="voice-pill-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -104,7 +104,7 @@
           <span class="voice-pill-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span class="voice-pill-script" id="greetingCycle" lang="te" aria-live="polite">నమస్కారం</span>
           <span class="voice-pill-sep" aria-hidden="true"></span>
-          <span class="voice-pill-lang">Telugu-English-Hindi · Ananya AI</span>
+          <span class="voice-pill-lang">Telugu</span>
           <button type="button" class="voice-pill-play" id="heroHearCallBtn">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5v14l11-7z" />
@@ -119,21 +119,20 @@
         </h1>
 
         <p class="hero-subtitle hero-business-statement" id="heroBusinessStatement">
-          <strong>Every missed call is a lost admission.</strong> AUBE helps coaching centres and schools answer every
-          enquiry in natural Telugu-English, capture caller details automatically, notify leadership on WhatsApp, and
-          track every follow-up through to enrolment.
+          Anuradha answers admission and enquiry calls in Telugu when your office line is busy or not answered.
+          She notes the caller's details and your office team calls them back.
         </p>
 
         <div class="hero-ctas">
-          <a href="#book-demo" class="btn btn-primary btn-lg">
-            Book a Demo
+          <a href="#start-booking" class="btn btn-primary btn-lg">
+            Start booking
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a href="#hear-a-call" class="btn btn-secondary btn-lg">
-            Hear a Call
+          <a href="#sample" class="btn btn-secondary btn-lg">
+            Hear a sample call
           </a>
         </div>
 
@@ -149,7 +148,7 @@
             </span>
             <div>
               <h3>Inbound calls</h3>
-              <p>Ananya answers your number in Telugu-English, day and night</p>
+              <p>Answers when your office line is busy or not answered, including after hours when call forwarding is set up.</p>
             </div>
           </div>
 
@@ -157,13 +156,13 @@
             <span class="pillar-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
                 stroke-linejoin="round">
-                <path
-                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <rect width="18" height="18" x="3" y="3" rx="3" />
+                <path d="m9 12 2 2 4-4" />
               </svg>
             </span>
             <div>
-              <h3>WhatsApp &amp; auto-save</h3>
-              <p>Logs name, phone &amp; enquiry and notifies the owner instantly</p>
+              <h3>Caller details noted</h3>
+              <p>Anuradha notes name, phone number and requirement for your office team.</p>
             </div>
           </div>
 
@@ -176,44 +175,40 @@
               </svg>
             </span>
             <div>
-              <h3>Follow-up pipeline</h3>
-              <p>Callback reminders tracking every lead: New → Called → Visit → Joined</p>
+              <h3>Follow-up list</h3>
+              <p>Coming soon: a simple follow-up list for your office team.</p>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Scenario Builder Showcase (Inspired by Outpero's prompt box) -->
-        <div class="builder-frame" aria-label="Interactive preview of what Ananya should handle">
+        <!-- Interactive Scenario Builder Preview -->
+        <div class="builder-frame" aria-label="Interactive preview of what Anuradha should ask">
           <div class="builder-inner">
             <div class="builder-head">
               <div class="builder-head-left">
-                <h2 class="builder-title">What should Ananya handle for you?</h2>
+                <h2 class="builder-title">What should Anuradha ask for you?</h2>
                 <span style="font-size:0.9rem;color:var(--text-muted);">in</span>
-                <label for="builderLang" class="sr-only">Assistant language</label>
-                <select id="builderLang" class="lang-select-pill">
-                  <option value="Telugu-English">Telugu-English</option>
-                  <option value="English">English</option>
-                </select>
+                <span class="lang-select-pill">Telugu</span>
               </div>
-              <span class="status-badge status-badge--new">Interactive Preview</span>
+              <span class="status-badge status-badge--new">Sample preview</span>
             </div>
 
             <div class="builder-textarea-wrap">
-              <label for="builderInput" class="sr-only">Describe what Ananya should ask and capture</label>
+              <label for="builderInput" class="sr-only">Describe the enquiry details Anuradha should collect</label>
               <textarea id="builderInput" class="builder-textarea"
-                placeholder="e.g. Answer Intermediate MPC fee &amp; hostel enquiries, ask preferred callback time, and send me a WhatsApp summary">Answer Intermediate MPC fee &amp; hostel enquiries, ask preferred callback time, and send me a WhatsApp summary.</textarea>
+                placeholder="e.g. Answer Intermediate MPC fee and hostel enquiries and note the caller's name, phone number and question.">Answer Intermediate MPC fee and hostel enquiries and note the caller's name, phone number and question.</textarea>
             </div>
 
             <div class="builder-actions-row">
-              <div class="preset-chips" role="group" aria-label="Example use cases">
-                <button type="button" class="preset-chip is-active" data-preset="fees">MPC Fees &amp; Hostel</button>
+              <div class="preset-chips" role="group" aria-label="Example enquiry types">
+                <button type="button" class="preset-chip is-active" data-preset="fees">MPC Fees and Hostel</button>
                 <button type="button" class="preset-chip" data-preset="admission">Class 10 Admission</button>
                 <button type="button" class="preset-chip" data-preset="neet">NEET / JEE Batch</button>
                 <button type="button" class="preset-chip" data-preset="demo">Demo Class Request</button>
-                <button type="button" class="preset-chip" data-preset="transport">Transport &amp; Routes</button>
+                <button type="button" class="preset-chip" data-preset="transport">Transport and Routes</button>
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="builderPreviewBtn">
-                Preview Ananya’s Flow
+                Update preview
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -221,9 +216,7 @@
               </button>
             </div>
 
-            <div class="builder-output" id="builderOutput" aria-live="polite">
-              <!-- Populated live by app.js -->
-            </div>
+            <div class="builder-output" id="builderOutput" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -231,46 +224,38 @@
 
     <div class="horizon-line" aria-hidden="true"></div>
 
-    <!-- ── Voices / Hear a Call Section ───────────────────────────── -->
-    <section class="section motion-voices" id="hear-a-call">
-      <div class="section-aura section-aura--voices" aria-hidden="true"></div>
+    <!-- ── Sample Call Section ────────────────────────────────────── -->
+    <section class="section motion-voices" id="sample">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Hear a sample call</span>
-          <h2 class="section-title kinetic-title">Natural <span class="accent-text">Telugu-English</span> conversations
-            parents actually trust.</h2>
+          <span class="eyebrow">Sample call</span>
+          <h2 class="section-title kinetic-title">Listen to a <span class="accent-text">Telugu</span> enquiry call.</h2>
           <p class="section-desc">
-            No robotic press-1 menus. Press play below to preview how Ananya greets a parent, gathers admission details,
-            and hands the owner a clean WhatsApp summary.
+            Play the sample below when available to hear how Anuradha greets a caller and takes down their name, phone number and admission question.
           </p>
-          <div class="lang-roadmap" aria-label="Language support and roadmap">
-            <span class="lang-chip lang-chip--live"><span class="dot" aria-hidden="true"></span>Telugu-English ·
-              Live</span>
-            <span class="lang-chip lang-chip--live"><span class="dot" aria-hidden="true"></span>English · Live</span>
-            <span class="lang-chip">Hindi · Planned</span>
-            <span class="lang-chip">Tamil · Planned</span>
-            <span class="lang-chip">Kannada · Planned</span>
+          <div class="lang-roadmap" aria-label="Supported language">
+            <span class="lang-chip lang-chip--live"><span class="dot" aria-hidden="true"></span>Telugu</span>
           </div>
         </div>
 
         <div class="voice-showcase reveal">
           <div class="voice-player-card">
+            <span class="sample-audio-label">Sample call</span>
             <div class="voice-avatar-row">
               <div class="voice-identity">
                 <div class="voice-orb" aria-hidden="true">A</div>
                 <div>
-                  <h3 style="font-size:1.2rem;">Ananya · AI Assistant</h3>
-                  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">
-                    Telugu-English · Warm &amp; conversational</div>
+                  <h3 style="font-size:1.2rem;">Anuradha · AI Assistant</h3>
+                  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">Telugu</div>
                 </div>
               </div>
-              <span class="status-badge status-badge--joined">Sample Call</span>
+              <span class="status-badge status-badge--joined">Sample</span>
             </div>
 
             <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;" id="lpCallSummary"></div>
 
-            <div class="voice-audio-box">
-              <audio id="lpSampleAudio" preload="metadata" src="/sample-call-audio.mp3"></audio>
+            <div class="voice-audio-box" id="lpAudioBox">
+              <audio id="lpSampleAudio" preload="metadata"></audio>
               <div class="voice-audio-row">
                 <button type="button" class="lp-play-btn" id="lpPlayBtn" aria-label="Play sample call">
                   <svg id="lpPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -278,30 +263,23 @@
                   </svg>
                 </button>
                 <div class="lp-scrubber-wrap">
-                  <input type="range" class="lp-scrubber" id="lpScrubber" min="0" max="102" value="0"
+                  <input type="range" class="lp-scrubber" id="lpScrubber" min="0" max="62" step="0.1" value="0"
                     aria-label="Sample call timeline" />
                   <div class="lp-timecodes">
                     <span id="lpCurTime">00:00</span>
-                    <span id="lpTotalTime">01:42</span>
+                    <span id="lpTotalTime">01:02</span>
                   </div>
                 </div>
               </div>
-              <div class="lp-audio-note" id="lpAudioFallback" hidden>
-                Audio file not yet added at <code style="font-family:var(--font-mono);">/sample-call-audio.mp3</code>.
-                Press Play to step through the live Telugu-English transcript preview.
-              </div>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:auto;">
-              <a href="#book-demo" class="btn btn-secondary btn-sm">Hear it with your institute name</a>
-            </div>
+            <p class="sample-audio-missing" id="lpAudioMissing" hidden>Sample call coming soon.</p>
           </div>
 
           <div class="voice-transcript-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
-              <h3 style="font-size:1.05rem;">Live Transcript Preview</h3>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Click any line to
-                jump</span>
+              <h3 style="font-size:1.05rem;">Sample Transcript</h3>
+              <span id="lpTranscriptHint" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Click any line to jump</span>
             </div>
             <div class="lp-transcript-list" id="lpTranscriptList"></div>
           </div>
@@ -323,8 +301,7 @@
               </svg>
             </div>
             <h3>Missed calls</h3>
-            <p>Parents calling after hours, during assembly, or while classes run hear silence—and simply dial the next
-              institute.</p>
+            <p>Callers reaching the office after hours, during assembly, or while classes run often get no answer and call elsewhere.</p>
           </article>
 
           <article class="problem-card">
@@ -337,9 +314,8 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
-            <h3>Busy receptionist</h3>
-            <p>When walk-in parents are waiting at the desk, incoming calls get cut short or scribbled down without
-              complete details.</p>
+            <h3>Busy front desk</h3>
+            <p>When visitors are waiting at the desk, phone calls get cut short or noted without complete details.</p>
           </article>
 
           <article class="problem-card">
@@ -351,8 +327,7 @@
               </svg>
             </div>
             <h3>Forgotten callbacks</h3>
-            <p>“I’ll call back at 4 PM” turns into next week when there’s no clear reminder separating overdue calls
-              from today’s list.</p>
+            <p>Promises to call back later slip easily when notes sit on loose paper or inside missed-call logs.</p>
           </article>
 
           <article class="problem-card">
@@ -363,9 +338,8 @@
                 <path d="m7 14 4-4 4 4 5-6" />
               </svg>
             </div>
-            <h3>No follow-up tracking</h3>
-            <p>Without a simple pipeline from enquiry to visit to joining, owners have zero visibility into who was
-              called or what happened.</p>
+            <h3>Scattered records</h3>
+            <p>Without a consistent note for every enquiry, staff have to guess who called and what they asked for.</p>
           </article>
         </div>
       </div>
@@ -375,11 +349,10 @@
     <section class="section" id="how-it-works">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow">How AUBE works</span>
-          <h2 class="section-title">From first ring to tracked admission in four calm steps.</h2>
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title">How Anuradha handles an enquiry call.</h2>
           <p class="section-desc">
-            No complex software training for your staff. Ananya handles the intake so your team focuses on counselling
-            parents and closing visits.
+            Keep your current phone number. Forward busy or unanswered calls to Anuradha so your staff can call back with full details.
           </p>
         </div>
 
@@ -394,10 +367,9 @@
                 <path d="M12 19v3" />
               </svg>
             </div>
-            <h3>Ananya answers in Telugu-English</h3>
-            <p>Warm, natural voice pickup greets parents immediately and understands everyday Telugu-English admission
-              questions.</p>
-            <div class="step-pill">Day &amp; night pickup</div>
+            <h3>Answers in Telugu</h3>
+            <p>Answers when your office line is busy or not answered, including after hours when call forwarding is set up.</p>
+            <div class="step-pill">Telugu</div>
           </article>
 
           <article class="step-card">
@@ -409,10 +381,9 @@
                 <path d="m9 12 2 2 4-4" />
               </svg>
             </div>
-            <h3>Details are saved automatically</h3>
-            <p>Name, phone number, enquiry topic, and preferred callback window are captured cleanly into your
-              structured dashboard.</p>
-            <div class="step-pill">No notebooks needed</div>
+            <h3>Takes caller details</h3>
+            <p>Anuradha notes name, phone number and requirement for your office team.</p>
+            <div class="step-pill">Name, phone and message</div>
           </article>
 
           <article class="step-card">
@@ -421,13 +392,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path
-                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
             </div>
-            <h3>WhatsApp summary &amp; reminder</h3>
-            <p>The owner receives a crisp WhatsApp summary right after the call, paired with a callback reminder inside
-              the queue.</p>
-            <div class="step-pill">Instant owner awareness</div>
+            <h3>Your office calls back</h3>
+            <p>Your staff review the caller's details and return the call to answer fees, timings or next steps.</p>
+            <div class="step-pill">Human follow-up</div>
           </article>
 
           <article class="step-card">
@@ -439,21 +409,20 @@
                 <path d="M17 7h4v4" />
               </svg>
             </div>
-            <h3>Track to Visit, Joined &amp; report</h3>
-            <p>Move enquiries through New → Called → Visit → Joined and review a clear monthly summary of calls and
-              follow-ups.</p>
-            <div class="step-pill">Monthly clarity</div>
+            <h3>Follow-up list and reports</h3>
+            <p>Coming soon: a simple follow-up list for your office team. Monthly reports are coming soon.</p>
+            <div class="step-pill">Coming soon</div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ── Features Bento Grid ────────────────────────────────────── -->
+    <!-- ── Capabilities Grid ──────────────────────────────────────── -->
     <section class="section" id="features">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Capabilities</span>
-          <h2 class="section-title">Everything required to turn enquiries into follow-through.</h2>
+          <span class="eyebrow">Current stage</span>
+          <h2 class="section-title">What works today, and what is coming next.</h2>
         </div>
 
         <div class="features-grid reveal">
@@ -469,12 +438,8 @@
                 <path d="M14 18h6" />
               </svg>
             </div>
-            <h3>Telugu-English AI answering</h3>
-            <p>Parents speak naturally without repeating themselves or fighting rigid IVR keypad menus.</p>
-            <div class="feature-mini-visual">
-              <div class="mini-chat-pill">“Inter MPC fees &amp; hostel details kavali” → <span
-                  class="accent-text">Captured cleanly</span></div>
-            </div>
+            <h3>Telugu answering</h3>
+            <p>Callers speak naturally about classes, courses, fees, hostel or timings without keypad menus.</p>
           </article>
 
           <article class="feature-card">
@@ -486,12 +451,8 @@
                 <path d="M3 12a9 3 0 0 0 18 0" />
               </svg>
             </div>
-            <h3>Automatic enquiry saving</h3>
-            <p>Every caller’s name, phone number, enquiry topic, and notes are logged straight into your dashboard.</p>
-            <div class="feature-mini-visual">
-              <div class="mini-chat-pill" style="font-family:var(--font-mono);font-size:0.74rem;">ENQ-2041 · Venkatesh
-                Rao · Saved ✓</div>
-            </div>
+            <h3>Caller detail notes</h3>
+            <p>Anuradha notes name, phone number and requirement for your office team.</p>
           </article>
 
           <article class="feature-card">
@@ -499,34 +460,11 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path
-                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
             </div>
-            <h3>WhatsApp owner summary</h3>
-            <p>Know who called and why within seconds—right inside WhatsApp, even while you’re away from campus.</p>
-            <div class="feature-mini-visual">
-              <div class="mini-chat-pill"><strong style="color:var(--accent-pistachio);">AUBE • Ananya:</strong> New
-                NEET coaching enquiry from Srinivasulu Nair</div>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-              </svg>
-            </div>
-            <h3>Callback reminders</h3>
-            <p>Overdue, today’s, and upcoming callbacks stay neatly separated so your staff knows exactly who to dial
-              next.</p>
-            <div class="feature-mini-visual">
-              <div class="mini-chat-pill" style="display:flex;justify-content:space-between;align-items:center;">
-                <span>Overdue priority queue</span>
-                <span class="status-badge status-badge--overdue">Action</span>
-              </div>
-            </div>
+            <h3>Office line forwarding</h3>
+            <p>Answers when your office line is busy or not answered, including after hours when call forwarding is set up.</p>
           </article>
 
           <article class="feature-card">
@@ -539,17 +477,9 @@
                 <path d="M8.5 12h1M14.5 12h1" />
               </svg>
             </div>
-            <h3>Status tracking</h3>
-            <p>Every family moves visibly across New → Called → Visit → Joined with notes, callback dates, and outcomes.
-            </p>
-            <div class="feature-mini-visual">
-              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-                <span class="status-badge status-badge--new">New</span>
-                <span class="status-badge status-badge--called">Called</span>
-                <span class="status-badge status-badge--visit">Visit</span>
-                <span class="status-badge status-badge--joined">Joined</span>
-              </div>
-            </div>
+            <h3>Simple follow-up list</h3>
+            <p>Coming soon: a simple follow-up list for your office team.</p>
+            <span class="coming-soon-tag">Coming soon</span>
           </article>
 
           <article class="feature-card">
@@ -560,18 +490,19 @@
               </svg>
             </div>
             <h3>Monthly report</h3>
-            <p>A crisp end-of-month overview summarizing calls answered, callbacks completed, campus visits, and joined
-              students.</p>
-            <div class="feature-mini-visual">
-              <div class="mini-bars" aria-hidden="true">
-                <span style="height:42%"></span>
-                <span style="height:68%"></span>
-                <span style="height:56%"></span>
-                <span style="height:86%"></span>
-                <span style="height:74%"></span>
-                <span style="height:96%"></span>
-              </div>
+            <p>Coming soon.</p>
+            <span class="coming-soon-tag">Coming soon</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
             </div>
+            <h3>Minimal data collection</h3>
+            <p>We collect only name, phone number, requirement or class, and the caller's message.</p>
           </article>
         </div>
       </div>
@@ -582,40 +513,29 @@
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow">Who it is for</span>
-          <h2 class="section-title">Starting with education. Built to expand across high-intent calls.</h2>
+          <h2 class="section-title">Built for schools, colleges, coaching centres and other organisations.</h2>
         </div>
 
-        <div class="audience-grid reveal" id="audienceTabs" role="tablist" aria-label="Industry use cases">
+        <div class="audience-grid audience-grid--three reveal" id="audienceTabs" role="tablist"
+          aria-label="Organisation types">
           <button type="button" class="audience-card audience-card--primary is-active" role="tab" aria-selected="true"
             data-sector="coaching">
-            <span class="audience-tag">Primary Pilot</span>
+            <span class="audience-tag">Primary pilot</span>
             <h3>Coaching centres</h3>
-            <p>JEE, NEET, foundation, and competitive exam enquiries handled during peak batch seasons.</p>
+            <p>Handles course, batch and fee enquiries during busy admission periods.</p>
           </button>
 
           <button type="button" class="audience-card audience-card--primary" role="tab" aria-selected="false"
             data-sector="schools">
-            <span class="audience-tag">Primary Pilot</span>
-            <h3>Schools</h3>
-            <p>Admissions, fee structure, hostel, transport, and scholarship calls captured clearly.</p>
+            <span class="audience-tag">Primary pilot</span>
+            <h3>Schools and colleges</h3>
+            <p>Takes admission, fee, hostel, transport and scholarship questions for office staff.</p>
           </button>
 
-          <button type="button" class="audience-card" role="tab" aria-selected="false" data-sector="clinics">
-            <span class="audience-tag">Expanding Next</span>
-            <h3>Clinics</h3>
-            <p>Appointment enquiries and callback requests organized without tying up front-desk nurses.</p>
-          </button>
-
-          <button type="button" class="audience-card" role="tab" aria-selected="false" data-sector="salons">
-            <span class="audience-tag">Expanding Next</span>
-            <h3>Salons</h3>
-            <p>Service availability, bridal bookings, and weekend slot requests saved automatically.</p>
-          </button>
-
-          <button type="button" class="audience-card" role="tab" aria-selected="false" data-sector="showrooms">
-            <span class="audience-tag">Expanding Next</span>
-            <h3>Showrooms</h3>
-            <p>Price checks, stock availability, and test-visit leads tracked to showroom walk-ins.</p>
+          <button type="button" class="audience-card" role="tab" aria-selected="false" data-sector="other">
+            <span class="audience-tag">Open to all</span>
+            <h3>Clinics, salons, showrooms and other organisations</h3>
+            <p>Answers missed calls and notes the caller's name, phone number and message.</p>
           </button>
         </div>
 
@@ -623,106 +543,118 @@
       </div>
     </section>
 
-    <!-- ── Pilot Pricing ──────────────────────────────────────────── -->
+    <!-- ── Plans & Inline Details Panel ───────────────────────────── -->
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow">Pilot Pricing</span>
-          <h2 class="section-title">Simple, transparent pricing for our early pilot partners.</h2>
-          <p class="section-desc">
-            No surprise enterprise quotes. One focused pilot plan designed to prove AUBE on your real incoming enquiry
-            flow.
-          </p>
+          <span class="eyebrow">Pricing</span>
+          <h2 class="section-title">Plans</h2>
+          <p class="section-desc">Prices exclude GST. GST (18%) is added at checkout.</p>
         </div>
 
-        <div class="pricing-card reveal">
-          <div class="pricing-inner">
-            <div class="pricing-top">
-              <div>
-                <span class="status-badge status-badge--new">Pilot Pricing</span>
-                <h3 style="margin-top:0.85rem;font-size:1.55rem;">AUBE Pilot Plan</h3>
-                <p style="margin-top:0.35rem;font-size:0.9rem;color:var(--text-secondary);">
-                  Full setup with Ananya voice flow, WhatsApp summaries &amp; owner dashboard.
-                </p>
-              </div>
+        <div class="plans-grid reveal" id="plansGrid">
+          <!-- Pilot -->
+          <article class="plan-card" data-plan-card="pilot">
+            <svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 22V4" />
+              <path d="M4 4h11l-2.5 4.5L15 13H4" />
+            </svg>
+            <h3>Pilot</h3>
+            <div class="plan-price-wrap">
+              <div class="plan-price-lg">₹2,999</div>
+              <div class="plan-price-unit">for 30 days.</div>
+            </div>
+            <div class="plan-minutes-line">250 minutes + 100 free minutes.</div>
+            <p class="plan-best">Best for: trying AUBE on your own calls.</p>
+            <button type="button" class="btn btn-outline-accent" data-choose-plan="pilot">Choose Pilot</button>
+          </article>
 
-              <div class="pricing-numbers">
-                <div>
-                  <span class="price-block-label">One-time setup</span>
-                  <div class="price-value">₹2,999</div>
-                </div>
-                <div>
-                  <span class="price-block-label">Monthly</span>
-                  <div class="price-value">₹1,999<span>/month</span></div>
-                </div>
-              </div>
+          <!-- Starter -->
+          <article class="plan-card" data-plan-card="starter">
+            <svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <h3>Starter</h3>
+            <div class="plan-price-wrap">
+              <div class="plan-price-lg">₹2,999</div>
+              <div class="plan-price-unit">per month.</div>
+            </div>
+            <div class="plan-minutes-line">200 minutes.</div>
+            <p class="plan-best">Best for: small coaching centres and tuition.</p>
+            <button type="button" class="btn btn-outline-accent" data-choose-plan="starter">Choose Starter</button>
+          </article>
+
+          <!-- Standard -->
+          <article class="plan-card" data-plan-card="standard">
+            <svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <h3>Standard</h3>
+            <div class="plan-price-wrap">
+              <div class="plan-price-lg">₹4,999</div>
+              <div class="plan-price-unit">per month.</div>
+            </div>
+            <div class="plan-minutes-line">400 minutes + 50 free minutes.</div>
+            <p class="plan-best">Best for: schools, colleges and busy centres.</p>
+            <button type="button" class="btn btn-primary" data-choose-plan="standard">Choose Standard</button>
+          </article>
+
+          <!-- Custom -->
+          <article class="plan-card" data-plan-card="custom">
+            <svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <circle cx="9" cy="6" r="2" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <circle cx="15" cy="12" r="2" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="11" cy="18" r="2" />
+            </svg>
+            <h3>Custom</h3>
+            <div class="plan-price-wrap">
+              <div class="plan-price-lg" style="font-size:1.22rem;">Quote based on your call volume.</div>
+              <div class="plan-price-unit">Pay for the minutes you need.</div>
+            </div>
+            <p class="plan-best">Best for: large organisations.</p>
+            <button type="button" class="btn btn-outline-accent" data-choose-plan="custom">Get a quote</button>
+          </article>
+        </div>
+
+        <!-- Inline Plan Details Panel -->
+        <div class="plan-details-panel" id="planDetailsPanel" hidden aria-live="polite">
+          <div class="plan-details-head">
+            <div>
+              <h3 id="panelPlanTitle">Pilot</h3>
+              <p class="plan-breakdown" id="panelPlanBreakdown"></p>
+            </div>
+          </div>
+
+          <div class="plan-details-grid">
+            <div class="plan-details-col">
+              <h4>What you get</h4>
+              <ul class="plan-details-list" id="panelPlanFeatures"></ul>
             </div>
 
-            <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">
-              <div
-                style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.42rem 0.85rem;border-radius:var(--radius-pill);background:var(--accent-soft);border:1px solid rgba(42,110,84,0.22);font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-pistachio);">
-                100 AI voice minutes included every month
-              </div>
-              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">≈ ₹19.99/min
-                equivalent · transparent pilot rate</span>
+            <div class="plan-details-col">
+              <h4>How it starts</h4>
+              <ol class="plan-details-list">
+                <li>Pay and fill your details.</li>
+                <li>We confirm your setup call within 1 working day.</li>
+                <li>We set up Anuradha and your call forwarding.</li>
+              </ol>
             </div>
+          </div>
 
-            <ul class="pricing-features">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                Ananya AI voice assistant in Telugu-English
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                Automatic enquiry capture (name, phone, enquiry)
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                WhatsApp owner summary after each call
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                Callback reminders &amp; overdue queue
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                Full status tracking (New → Called → Visit → Joined)
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                Monthly enquiry &amp; follow-up report
-              </li>
-            </ul>
+          <p class="plan-validity-note">Free minutes are valid for the same period as your plan. Unused minutes do not carry forward.</p>
 
-            <div class="pricing-footer">
-              <p class="pricing-note">Limited to pilot coaching centres &amp; schools. Additional minutes can be added
-                as needed.</p>
-              <a href="#book-demo" class="btn btn-primary">
-                Book a Pilot Demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-            </div>
+          <div class="plan-details-actions">
+            <button type="button" class="btn btn-primary" id="panelContinueBtn">Continue</button>
+            <button type="button" class="change-plan-link" id="panelChangePlanBtn">Change plan</button>
           </div>
         </div>
       </div>
@@ -733,73 +665,66 @@
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow">FAQ</span>
-          <h2 class="section-title">Straight answers before you book a demo.</h2>
+          <h2 class="section-title">Common questions</h2>
         </div>
 
         <div class="faq-list reveal" id="faqList">
           <div class="faq-item is-open">
             <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>Can Ananya really speak both Telugu and English naturally?</span>
+              <span>Can Anuradha speak both Telugu and English?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p>Yes. Ananya is configured for everyday Telugu-English conversations used by parents and
-                  students—handling phrases like fee enquiries, hostel availability, bus routes, and demo class timings
-                  calmly and clearly.</p>
+                <p>Anuradha currently answers calls in Telugu. She takes the caller's name, phone number and class, course or message so your staff can call back.</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Do we need to change our existing coaching centre phone number?</span>
+              <span>Do we need to change our existing phone number?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p>No. You can keep your current public number and forward unanswered, busy, or after-hours calls
-                  straight to Ananya so parents still reach the institute they know.</p>
+                <p>No. You keep your current office number and forward busy or unanswered calls to Anuradha. After-hours pickup works once call forwarding is set up on your line.</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What happens right after Ananya finishes a call?</span>
+              <span>What happens right after Anuradha finishes a call?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p>The caller’s name, phone number, enquiry summary, and requested callback window are saved
-                  automatically to your dashboard. You also receive a concise WhatsApp summary so nothing sits buried in
-                  call logs.</p>
+                <p>Anuradha notes name, phone number and requirement for your office team. Your staff then call the person back. A simple follow-up list and monthly report are coming soon.</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Can we test AUBE before switching our main phone line?</span>
+              <span>Can we try AUBE before forwarding our main phone line?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p>Yes. During your pilot walkthrough we show you how Ananya answers Telugu-English calls, saves enquiries, and delivers WhatsApp summaries—so you can evaluate everything safely before forwarding live parent calls.</p>
+                <p>Yes. During your setup call we walk you through how Anuradha answers calls and takes down caller details before you turn on call forwarding from your office line.</p>
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What is included in the ₹2,999 setup and ₹1,999/month pilot?</span>
+              <span>What is included in setup?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p>Setup covers customizing Ananya’s greeting and enquiry prompts for your institute, configuring
-                  WhatsApp owner summaries, and preparing your dashboard. The monthly pilot includes 100 voice minutes,
-                  enquiry tracking, callback reminders, and the monthly report.</p>
+                <p>Setup covers Anuradha's greeting and enquiry questions for your organisation, and call forwarding from your office line.</p>
               </div>
             </div>
           </div>
@@ -807,17 +732,62 @@
       </div>
     </section>
 
+    <!-- ── Team Section ───────────────────────────────────────────── -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">PEOPLE</span>
+          <h2 class="section-title">Team</h2>
+          <p class="section-desc">VISHNU INSTITUTE OF TECHNOLOGY, Bhimavaram. ECE, 3rd year.</p>
+        </div>
+
+        <div class="team-grid reveal" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── Security & Privacy Section ─────────────────────────────── -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Privacy</span>
+          <h2 class="section-title">How we handle your data</h2>
+        </div>
+
+        <div class="privacy-grid reveal">
+          <article class="privacy-card">
+            <h3>What we collect</h3>
+            <p>Name, phone number, requirement or class, and the message. Nothing else.</p>
+          </article>
+
+          <article class="privacy-card">
+            <h3>What we do not collect</h3>
+            <p>Aadhaar number, date of birth, address, income, bank details.</p>
+          </article>
+        </div>
+
+        <div class="privacy-safeguards reveal">
+          <h3>Safeguards we follow</h3>
+          <ul>
+            <li>Details are stored for your office team only.</li>
+            <li>Access is limited to named staff.</li>
+            <li>Details are used only for the organisation that signed up.</li>
+            <li>You can ask us to delete your details.</li>
+          </ul>
+          <a href="/privacy.html" class="privacy-note-link">Read our data-handling note (Under review)</a>
+        </div>
+      </div>
+    </section>
+
     <div class="horizon-line" aria-hidden="true"></div>
 
-    <!-- ── Demo Booking Form ──────────────────────────────────────── -->
-    <section class="section" id="book-demo">
-      <div class="container demo-grid">
-        <div class="demo-copy reveal">
-          <span class="eyebrow">Book a demo</span>
-          <h2 class="section-title">Hear Ananya answer like your own front desk.</h2>
+    <!-- ── Start Booking Section ─────────────────────────────────── -->
+    <section class="section" id="start-booking">
+      <div class="container booking-grid">
+        <div class="reveal" id="contact">
+          <span class="eyebrow">Booking</span>
+          <h2 class="section-title">Start booking</h2>
           <p class="section-desc">
-            Leave your details below and we’ll schedule a short walkthrough tailored to your coaching centre, school, or
-            business—no generic sales pitch.
+            Choose a plan and share your details. Our team will contact you soon to help you get started.
           </p>
 
           <ul class="demo-points">
@@ -826,29 +796,22 @@
                 stroke-linejoin="round">
                 <path d="m5 12 5 5L20 7" />
               </svg>
-              <span>Live Telugu-English call walkthrough customized with your institute name</span>
+              <span>Prices exclude GST. 18% GST applies to billed plans.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path d="m5 12 5 5L20 7" />
               </svg>
-              <span>Preview the WhatsApp summary format sent directly to owners</span>
+              <span>We confirm your setup call within 1 working day.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round">
-                <path d="m5 12 5 5L20 7" />
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              <span>Questions anytime on Instagram <a href="https://instagram.com/aubeai" target="_blank"
-                  rel="noopener noreferrer" class="accent-text">@aubeai</a></span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <span>Call / WhatsApp help: <a href="tel:+918125222620" class="accent-text"><strong>+91 81252 22620</strong></a> · <a href="https://wa.me/918125222620" target="_blank" rel="noopener noreferrer" class="accent-text">WhatsApp</a></span>
+              <span>Phone: <a data-config-phone-link href="tel:+918125222620" class="accent-text"><strong data-config-phone>+91 81252 22620</strong></a> · <a data-config-wa-link href="https://wa.me/918125222620" target="_blank" rel="noopener noreferrer" class="accent-text">WhatsApp</a></span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -856,79 +819,128 @@
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-10 6L2 7" />
               </svg>
-              <span>Email: <a href="mailto:aubeai3336@gmail.com" class="accent-text">aubeai3336@gmail.com</a></span>
+              <span>Email: <a data-config-email-link href="mailto:aubeai3336@gmail.com" class="accent-text"><span data-config-email>aubeai3336@gmail.com</span></a></span>
             </li>
           </ul>
         </div>
 
-        <div class="demo-card reveal">
-          <form class="demo-form" id="demoBookingForm" novalidate>
+        <div class="booking-card reveal">
+          <div class="booking-quote-banner" id="bookingPlanSummary" style="margin-bottom:1.15rem;">
+            <span><strong>Plan:</strong> <span id="bookingPlanLabel">Pilot</span></span>
+            <span id="bookingPlanDetail" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--accent-seaweed);">₹2,999 for 30 days</span>
+          </div>
+
+          <form class="booking-form" id="startBookingForm" novalidate>
+            <div class="field field--full">
+              <label for="bookPlan">Plan *</label>
+              <select class="select" id="bookPlan" name="plan" required>
+                <option value="pilot">Pilot</option>
+                <option value="starter">Starter</option>
+                <option value="standard">Standard</option>
+                <option value="custom">Custom</option>
+              </select>
+              <span class="field-error" id="errPlan" role="alert"></span>
+            </div>
+
             <div class="field">
-              <label for="demoName">Your name</label>
-              <input class="input" type="text" id="demoName" name="name" placeholder="e.g., Srinivas Reddy"
+              <label for="bookName">Full name *</label>
+              <input class="input" type="text" id="bookName" name="name" placeholder="Your full name"
                 autocomplete="name" required />
-              <span class="field-error" id="errName" role="alert"></span>
+              <span class="field-error" id="errBookName" role="alert"></span>
             </div>
 
             <div class="field">
-              <label for="demoPhone">Phone number</label>
-              <input class="input" type="tel" id="demoPhone" name="phone" placeholder="e.g., 98480 41276"
-                autocomplete="tel" required />
-              <span class="field-error" id="errPhone" role="alert"></span>
+              <label for="bookOrg">Organisation name *</label>
+              <input class="input" type="text" id="bookOrg" name="organisation"
+                placeholder="School, college or centre name" autocomplete="organization" required />
+              <span class="field-error" id="errBookOrg" role="alert"></span>
             </div>
 
             <div class="field">
-              <label for="demoEmail">Email address</label>
-              <input class="input" type="email" id="demoEmail" name="email" placeholder="e.g., you@school.com"
-                autocomplete="email" required />
-              <span class="field-error" id="errEmail" role="alert"></span>
-            </div>
-
-            <div class="field">
-              <label for="demoBusiness">Business type</label>
-              <select class="select" id="demoBusiness" name="businessType" required>
+              <label for="bookOrgType">Organisation type *</label>
+              <select class="select" id="bookOrgType" name="orgType" required>
                 <option value="">Select type</option>
-                <option value="Coaching centre">Coaching centre</option>
                 <option value="School">School</option>
+                <option value="College">College</option>
+                <option value="Coaching centre">Coaching centre</option>
                 <option value="Clinic">Clinic</option>
                 <option value="Salon">Salon</option>
                 <option value="Showroom">Showroom</option>
                 <option value="Other">Other</option>
               </select>
-              <span class="field-error" id="errBusiness" role="alert"></span>
+              <span class="field-error" id="errBookOrgType" role="alert"></span>
             </div>
 
-            <div id="demoFormError" class="field--full" hidden role="alert" style="padding:0.8rem 0.95rem;border-radius:var(--radius-sm);background:var(--status-overdue-bg);border:1px solid var(--status-overdue-border);color:var(--status-overdue);font-size:0.85rem;line-height:1.45;"></div>
+            <div class="field">
+              <label for="bookCity">City *</label>
+              <input class="input" type="text" id="bookCity" name="city" placeholder="City or town"
+                autocomplete="address-level2" required />
+              <span class="field-error" id="errBookCity" role="alert"></span>
+            </div>
 
-            <div class="field--full" style="margin-top:0.4rem;">
-              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="demoSubmitBtn">
-                Request Demo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+            <div class="field">
+              <label for="bookPhone">Phone (10 digits) *</label>
+              <input class="input" type="tel" id="bookPhone" name="phone" placeholder="10-digit mobile number"
+                autocomplete="tel" required />
+              <span class="field-error" id="errBookPhone" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="bookEmail">Email *</label>
+              <input class="input" type="email" id="bookEmail" name="email" placeholder="you@example.com"
+                autocomplete="email" required />
+              <span class="field-error" id="errBookEmail" role="alert"></span>
+            </div>
+
+            <div class="field field--full">
+              <label for="bookGst">GST number (optional)</label>
+              <input class="input" type="text" id="bookGst" name="gst" placeholder="If you need a GST invoice" />
+            </div>
+
+            <div class="field field--full">
+              <label for="bookMessage">Short message (optional)</label>
+              <textarea class="textarea" id="bookMessage" name="message" rows="3"
+                placeholder="Any note or expected monthly minutes"></textarea>
+            </div>
+
+            <div class="field field--full">
+              <label class="consent-row" for="bookAgree">
+                <input type="checkbox" id="bookAgree" name="agree" required />
+                <span>I agree to the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy note</a>.</span>
+              </label>
+              <span class="field-error" id="errBookAgree" role="alert"></span>
+            </div>
+
+            <div class="field field--full">
+              <label class="consent-row" for="bookWhatsappConsent">
+                <input type="checkbox" id="bookWhatsappConsent" name="whatsappConsent" />
+                <span>Send me booking updates on WhatsApp.</span>
+              </label>
+            </div>
+
+            <div class="field field--full" id="bookingErrorBanner" hidden role="alert">
+              <div class="booking-error-banner" id="bookingErrorText"></div>
+            </div>
+
+            <div class="field field--full" style="margin-top:0.25rem;">
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="bookSubmitBtn">
+                Start booking
               </button>
-              <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);text-align:center;">
-                Your details will be sent securely to the AUBE team.
-              </p>
+              <p class="booking-privacy-line">We use your details only to set up your account and contact you about AUBE.</p>
             </div>
           </form>
 
-          <div class="demo-confirmation" id="demoConfirmation" hidden aria-live="polite">
+          <div class="demo-confirmation" id="bookingSuccess" hidden aria-live="polite">
             <div class="confirm-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path d="m5 12 5 5L20 7" />
               </svg>
             </div>
-            <h3>Demo request sent.</h3>
-            <p id="confirmMessage" style="color:var(--text-secondary);max-width:400px;font-size:0.93rem;">
-              Thank you! Your request has been sent to the AUBE team. We will contact you shortly to schedule your demo.
-            </p>
-            <div class="confirm-summary" id="confirmSummary"></div>
-            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
-              <button type="button" class="btn btn-secondary btn-sm" id="bookAnotherBtn">Submit another request</button>
-            </div>
+            <h3>Thank you.</h3>
+            <p id="bookingSuccessText" style="color:var(--text-secondary);max-width:420px;font-size:0.94rem;">Our team will contact you soon.</p>
+            <p id="bookingSuccessMeta" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-primary);"></p>
+            <a href="#top" class="btn btn-secondary btn-sm" style="margin-top:0.4rem;">Back to home</a>
           </div>
         </div>
       </div>
@@ -944,35 +956,27 @@
             <span class="aube-wordmark aube-wordmark--nav">A<span class="u-glow">U</span>BE</span>
           </a>
           <p class="footer-brand-note">
-            Pronounced <strong>“Obb”</strong> — French for <em>dawn / first light</em>.<br />
-            No enquiry is forgotten.
+            Pronounced Obb. French for dawn.<br />
+            Built by students of Vishnu Institute of Technology, Bhimavaram.
           </p>
+          <div class="footer-contact-row">
+            <a data-config-phone-link href="tel:+918125222620"><span data-config-phone>+91 81252 22620</span></a>
+            <a data-config-wa-link href="https://wa.me/918125222620" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a data-config-email-link href="mailto:aubeai3336@gmail.com"><span data-config-email>aubeai3336@gmail.com</span></a>
+          </div>
         </div>
 
         <div class="footer-links">
           <a href="#how-it-works">How it works</a>
-          <a href="#hear-a-call">Voices</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="tel:+918125222620">Call: 8125222620</a>
-          <a href="https://wa.me/918125222620" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="mailto:aubeai3336@gmail.com">aubeai3336@gmail.com</a>
-          <a href="https://instagram.com/aubeai" target="_blank" rel="noopener noreferrer" class="ig-pill"
-            aria-label="Follow AUBE on Instagram @aubeai">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="20" x="2" y="2" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            @aubeai
-          </a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="footerYear">2026</span> AUBE. All rights reserved.</span>
-        <span>Built for coaching centres, schools &amp; high-intent local businesses.</span>
+        <span>© 2027 AUBE. Built by students of Vishnu Institute of Technology, Bhimavaram.</span>
       </div>
     </div>
   </footer>
@@ -980,7 +984,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="config.js"></script>
-  <script src="data-service.js"></script>
   <script src="app.js"></script>
   <script src="motion.js"></script>
 </body>

@@ -1,13 +1,27 @@
 /**
  * AUBE — Landing Page Interactions
- * Includes Outpero-inspired scenario builder & inline sample call preview
+ * Uses CONFIG from config.js. No keys or secrets in frontend code.
+ * Start Booking posts directly to CONFIG.BOOKING_WEBHOOK_URL.
  */
 
 (function () {
   "use strict";
 
+  const siteConfig = window.CONFIG || {
+    PUBLIC_PHONE: "8125222620",
+    PUBLIC_EMAIL: "aubeai3336@gmail.com",
+    BOOKING_WEBHOOK_URL: "",
+    TEAM: [
+      "CH. Rohith",
+      "G. Koushik Varma",
+      "A. Siddik",
+      "CH. Jai Kalyan",
+      "A. Chandu",
+      "A. Teja Varma",
+    ],
+    SAMPLE_AUDIO: "",
+  };
   const cfg = window.AUBE_CONFIG || {};
-  const dataApi = window.AubeData;
 
   /* ── Helpers ────────────────────────────────────────────────────── */
   function escapeHtml(str) {
@@ -25,23 +39,96 @@
     return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
-  function showToast(message, isError = false) {
-    const container = document.getElementById("toastContainer");
-    if (!container) return;
-    const toast = document.createElement("div");
-    toast.className = `toast${isError ? " toast--error" : ""}`;
-    toast.innerHTML = `<span class="toast-dot" aria-hidden="true"></span><span>${escapeHtml(message)}</span>`;
-    container.appendChild(toast);
-    setTimeout(() => {
-      toast.classList.add("toast--leaving");
-      setTimeout(() => toast.remove(), 240);
-    }, 3400);
+  function normalizeDigits(phone) {
+    const digits = String(phone || "").replace(/\D/g, "");
+    if (digits.length === 10) return `91${digits}`;
+    if (digits.length === 12 && digits.startsWith("91")) return digits;
+    return digits;
   }
 
-  /* ── Footer Year & Announcement Dismiss ─────────────────────────── */
-  const yearEl = document.getElementById("footerYear");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  function formatPublicPhoneDisplay(phone) {
+    const full = normalizeDigits(phone);
+    if (full.length === 12 && full.startsWith("91")) {
+      const local = full.slice(2);
+      return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
+    }
+    return String(phone || "");
+  }
 
+  function normalizeTelHref(phone) {
+    const full = normalizeDigits(phone);
+    return full ? `tel:+${full}` : "#start-booking";
+  }
+
+  function normalizeWaHref(phone) {
+    const full = normalizeDigits(phone);
+    return full ? `https://wa.me/${full}` : "#start-booking";
+  }
+
+  function normalizeMailHref(email) {
+    const clean = String(email || "").trim();
+    return clean ? `mailto:${clean}` : "#start-booking";
+  }
+
+  function formatINR(num) {
+    return `₹${Math.round(num).toLocaleString("en-IN")}`;
+  }
+
+  /* ── Hydrate Public Phone & Email from CONFIG ───────────────────── */
+  document.querySelectorAll("[data-config-phone]").forEach((el) => {
+    el.textContent = formatPublicPhoneDisplay(siteConfig.PUBLIC_PHONE);
+  });
+  document.querySelectorAll("[data-config-phone-link]").forEach((el) => {
+    el.setAttribute("href", normalizeTelHref(siteConfig.PUBLIC_PHONE));
+  });
+  document.querySelectorAll("[data-config-wa-link]").forEach((el) => {
+    el.setAttribute("href", normalizeWaHref(siteConfig.PUBLIC_PHONE));
+  });
+  document.querySelectorAll("[data-config-email]").forEach((el) => {
+    el.textContent = siteConfig.PUBLIC_EMAIL;
+  });
+  document.querySelectorAll("[data-config-email-link]").forEach((el) => {
+    el.setAttribute("href", normalizeMailHref(siteConfig.PUBLIC_EMAIL));
+  });
+
+  /* ── Populate Team Cards (short names + initials from CONFIG.TEAM) ─ */
+  const SHORT_NAMES = {
+    "CH. Rohith": "Rohith",
+    "G. Koushik Varma": "Koushik",
+    "A. Siddik": "Siddik",
+    "CH. Jai Kalyan": "Jai Kalyan",
+    "A. Chandu": "Chandu",
+    "A. Teja Varma": "Teja",
+  };
+
+  function getInitials(fullName) {
+    const words = String(fullName || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    const first = words[0] ? words[0][0] : "";
+    const second = words[1] ? words[1][0] : "";
+    return `${first}${second}`.toUpperCase();
+  }
+
+  const teamGrid = document.getElementById("teamGrid");
+  if (teamGrid && Array.isArray(siteConfig.TEAM)) {
+    teamGrid.innerHTML = siteConfig.TEAM.map((fullName) => {
+      const shortName = SHORT_NAMES[fullName] || fullName;
+      const initials = getInitials(fullName);
+      return `
+      <article class="team-card">
+        <div class="team-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
+        <div class="team-info">
+          <h3 class="team-name">${escapeHtml(shortName)}</h3>
+          <p class="team-inst">VISHNU INSTITUTE OF TECHNOLOGY</p>
+          <p class="team-branch">ECE · 3rd year</p>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  /* ── Announcement Bar Dismiss ───────────────────────────────────── */
   const announceBar = document.getElementById("announceBar");
   document.getElementById("announceClose")?.addEventListener("click", () => {
     if (announceBar) announceBar.hidden = true;
@@ -74,13 +161,12 @@
     });
   }
 
-  /* ── Hero Greeting Cycle: Telugu → English → Hindi (2s each) ────── */
+  /* ── Hero Greeting Cycle: Telugu → English (2s each) ────────────── */
   const greetingEl = document.getElementById("greetingCycle");
   if (greetingEl) {
     const GREETINGS = [
       { text: "నమస్కారం", lang: "te" },
       { text: "Hello", lang: "en" },
-      { text: "नमस्कार", lang: "hi" },
     ];
     let greetIdx = 0;
 
@@ -95,80 +181,56 @@
     }, 2000);
   }
 
-  /* ── Hero "Hear a call" pill jumps & auto-starts preview ────────── */
-  const heroHearBtn = document.getElementById("heroHearCallBtn");
-  heroHearBtn?.addEventListener("click", () => {
-    const target = document.getElementById("hear-a-call");
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => {
-      const playBtn = document.getElementById("lpPlayBtn");
-      if (playBtn && !lpAudioState.isPlaying) {
-        playBtn.click();
-      }
-    }, 550);
+  /* ── Hero "Hear a call" scroll button (no autoplay) ─────────────── */
+  document.getElementById("heroHearCallBtn")?.addEventListener("click", () => {
+    document.getElementById("sample")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  /* ── Interactive Scenario Builder (Outpero-inspired prompt box) ─── */
+  /* ── Interactive Scenario Preview (Telugu) ──────────────────────── */
   const PRESETS = {
     fees: {
       prompt:
-        "Answer Intermediate MPC fee & hostel enquiries, ask preferred callback time, and send me a WhatsApp summary.",
-      greetingTe:
-        "“Namaskaram! Nenu Ananya, AI assistant. MPC fees & hostel details note cheskuntanu — mee peru and best callback time cheppagalara?”",
-      greetingEn:
-        "“Hello! This is Ananya, your AI assistant. I’d be happy to note your Intermediate MPC fee and hostel enquiry. May I have your name and preferred callback time?”",
-      fields: ["Caller Name", "Phone Number", "Course (MPC)", "Hostel Type", "Callback Time"],
-      waPreview:
-        "New Enquiry: MPC fees & non-AC hostel · Preferred callback saved · Ready inside Owner Dashboard as Status: New.",
+        "Answer Intermediate MPC fee and hostel enquiries and note the caller's name, phone number and question.",
+      greeting:
+        "“Namaskaram. Nenu Anuradha, AI assistant. MPC fees mariyu hostel details note cheskuntanu. Mee peru, phone number cheppagalara?”",
+      fields: ["Caller name", "Phone number", "Course or class", "Message"],
+      nextStep: "Your office team calls back with exact fees and hostel details.",
     },
     admission: {
       prompt:
-        "Handle Class 10 admission enquiries, collect student board & class details, and schedule a counselling callback.",
-      greetingTe:
-        "“Namaskaram! Class 10 admission details gurinchi call chesara? Student present class and CBSE or State board preference cheppagalara?”",
-      greetingEn:
-        "“Hello! Thank you for calling about Class 10 admissions. Which board are you considering, and when would you like our counsellor to call you back?”",
-      fields: ["Parent Name", "Phone Number", "Board Preference", "Academic Year", "Callback Slot"],
-      waPreview:
-        "New Enquiry: Class 10 admission · Board & callback window captured · Added to Callback Pending queue.",
+        "Take Class 10 admission enquiries and note the caller's name, phone number and question.",
+      greeting:
+        "“Namaskaram. Class 10 admission details gurinchi call chesara? Mee peru, phone number mariyu mee question cheppagalara?”",
+      fields: ["Caller name", "Phone number", "Class", "Message"],
+      nextStep: "Your office team calls back to explain admission steps.",
     },
     neet: {
       prompt:
-        "Capture NEET and JEE coaching batch enquiries, note student class and morning/evening preference, and alert the owner.",
-      greetingTe:
-        "“Namaskaram! NEET or JEE coaching batch details kosam call chesara? Student class and morning or evening batch preference cheptara?”",
-      greetingEn:
-        "“Hello! Calling about our NEET or JEE coaching batches? Please share the student’s class and preferred batch timing so our team can follow up.”",
-      fields: ["Caller Name", "Phone Number", "Exam (NEET/JEE)", "Batch Slot", "Callback Time"],
-      waPreview:
-        "New Enquiry: NEET / JEE coaching batch · Batch preference logged · Instant WhatsApp summary delivered.",
+        "Take NEET and JEE coaching batch enquiries and note the student class and caller phone number.",
+      greeting:
+        "“Namaskaram. NEET or JEE coaching batch kosam call chesara? Student class, mee peru mariyu phone number cheptara?”",
+      fields: ["Caller name", "Phone number", "Course", "Message"],
+      nextStep: "Your staff calls back with batch timings and seat details.",
     },
     demo: {
       prompt:
-        "Book weekend demo class requests, ask student subject interest, and confirm callback before the session.",
-      greetingTe:
-        "“Namaskaram! Weekend demo class book cheyyala? Student peru and Maths or Physics subject interest cheppagalara?”",
-      greetingEn:
-        "“Hello! I can note your request for a weekend demo class. Which subject is the student interested in, and what is your best phone number?”",
-      fields: ["Caller Name", "Phone Number", "Subject Interest", "Preferred Day", "Visit Reminder"],
-      waPreview:
-        "New Enquiry: Demo class request · Weekend slot recorded · Ready to move from New → Visit.",
+        "Note demo class requests with the caller's name, phone number and subject interest.",
+      greeting:
+        "“Namaskaram. Demo class kosam call chesara? Mee peru, phone number mariyu subject note cheskuntanu.”",
+      fields: ["Caller name", "Phone number", "Subject", "Message"],
+      nextStep: "Your office team calls back to confirm the session.",
     },
     transport: {
       prompt:
-        "Answer school bus transport route enquiries, capture pickup area, and create a same-day route callback reminder.",
-      greetingTe:
-        "“Namaskaram! School bus route check cheyyala? Mee area / colony peru cheppandi, ma transport team callback chestaru.”",
-      greetingEn:
-        "“Hello! Calling to check school bus availability? Please tell me your pickup area and phone number so our team can confirm the route.”",
-      fields: ["Parent Name", "Phone Number", "Pickup Area", "Student Class", "Callback Time"],
-      waPreview:
-        "New Enquiry: Transport route check · Pickup location saved · Assigned to Today’s callback list.",
+        "Note school or college bus route enquiries with caller name, phone number and area.",
+      greeting:
+        "“Namaskaram. Bus route check cheyyala? Mee area, peru mariyu phone number cheppandi.”",
+      fields: ["Caller name", "Phone number", "Area or route", "Message"],
+      nextStep: "Your transport desk calls back to confirm pickup details.",
     },
   };
 
   let activePresetKey = "fees";
-  const builderLang = document.getElementById("builderLang");
   const builderInput = document.getElementById("builderInput");
   const builderOutput = document.getElementById("builderOutput");
   const presetBtns = Array.from(document.querySelectorAll(".preset-chip"));
@@ -176,54 +238,42 @@
 
   function renderBuilderPreview(customText) {
     if (!builderOutput) return;
-    const lang = builderLang?.value || "Telugu-English";
     const base = PRESETS[activePresetKey] || PRESETS.fees;
     const text = (customText ?? builderInput?.value ?? base.prompt).trim();
-
-    // Slightly personalize output if user typed something custom
     const isPresetMatch = text.toLowerCase() === base.prompt.toLowerCase();
-    const shortSnippet = text.length > 78 ? `${text.slice(0, 75).trim()}…` : text;
+    const shortSnippet = text.length > 78 ? `${text.slice(0, 75).trim()}...` : text;
 
     const greeting = isPresetMatch
-      ? lang === "English"
-        ? base.greetingEn
-        : base.greetingTe
-      : lang === "English"
-      ? `“Hello! This is Ananya, your AI assistant. I can help note your enquiry about: ${shortSnippet}. May I have your name and best callback time?”`
-      : `“Namaskaram! Nenu Ananya, AI assistant. Mee request note cheskuntanu — ${shortSnippet}. Mee peru and callback time cheppagalara?”`;
+      ? base.greeting
+      : `“Namaskaram. Nenu Anuradha, AI assistant. ${shortSnippet} Mee peru mariyu phone number cheppagalara?”`;
 
-    const waText = isPresetMatch
-      ? base.waPreview
-      : `New Enquiry logged from call: “${shortSnippet}” · Callback reminder created · Visible in Dashboard as Status: New.`;
-
-    builderOutput.style.animation = "none";
-    void builderOutput.offsetWidth;
-    builderOutput.style.animation = "";
+    const nextStep = isPresetMatch
+      ? base.nextStep
+      : "Your office team reviews the note and calls the person back.";
 
     builderOutput.innerHTML = `
       <div class="output-card">
         <div class="output-card-label">
-          <span>1. Ananya Speaks</span>
-          <span>${escapeHtml(lang)}</span>
+          <span>1. Anuradha asks</span>
+          <span>Telugu</span>
         </div>
         <p>${escapeHtml(greeting)}</p>
       </div>
       <div class="output-card">
         <div class="output-card-label">
-          <span>2. Saved Automatically</span>
-          <span>Dashboard</span>
+          <span>2. Details noted</span>
+          <span>Minimal data</span>
         </div>
         <div class="output-fields">
           ${base.fields.map((f) => `<span class="output-field-tag">${escapeHtml(f)}</span>`).join("")}
         </div>
-        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.2rem;">Pipeline: New → Called → Visit → Joined</p>
       </div>
       <div class="output-card">
         <div class="output-card-label">
-          <span>3. WhatsApp Summary</span>
-          <span style="color:var(--accent-emerald);">Owner</span>
+          <span>3. Office follow-up</span>
+          <span>Staff callback</span>
         </div>
-        <p>${escapeHtml(waText)}</p>
+        <p>${escapeHtml(nextStep)}</p>
       </div>
     `;
   }
@@ -237,165 +287,289 @@
     });
   });
 
-  builderLang?.addEventListener("change", () => renderBuilderPreview());
-  previewBtn?.addEventListener("click", () => {
-    renderBuilderPreview();
-    showToast("Updated Ananya’s live call flow preview.");
-  });
-
+  previewBtn?.addEventListener("click", () => renderBuilderPreview());
   renderBuilderPreview();
 
-  /* ── Inline Landing Page Sample Call Player ─────────────────────── */
-  const lpAudioState = {
-    available: null,
-    isPlaying: false,
-    simSeconds: 0,
-    simTimer: null,
-  };
+  /* ── Sample Call Player (hides cleanly when SAMPLE_AUDIO is empty) ─ */
+  const lpAudioState = { isPlaying: false, lastActiveIdx: 0 };
 
   function initLandingCallPlayer() {
     const call = cfg.sampleCall;
     const summaryEl = document.getElementById("lpCallSummary");
     const transcriptEl = document.getElementById("lpTranscriptList");
+    const audioBox = document.getElementById("lpAudioBox");
+    const missingEl = document.getElementById("lpAudioMissing");
     const audioEl = document.getElementById("lpSampleAudio");
     const playBtn = document.getElementById("lpPlayBtn");
     const playIcon = document.getElementById("lpPlayIcon");
     const scrubber = document.getElementById("lpScrubber");
     const curLabel = document.getElementById("lpCurTime");
     const totalLabel = document.getElementById("lpTotalTime");
-    const fallbackEl = document.getElementById("lpAudioFallback");
 
     if (!call || !transcriptEl || !audioEl || !playBtn) return;
 
+    const showMissingAudio = () => {
+      if (audioBox) audioBox.hidden = true;
+      if (missingEl) missingEl.hidden = false;
+      const hintEl = document.getElementById("lpTranscriptHint");
+      if (hintEl) hintEl.textContent = "Audio coming soon";
+    };
+
+    const audioSrc = String(siteConfig.SAMPLE_AUDIO || "").trim();
+    if (!audioSrc) {
+      showMissingAudio();
+    } else {
+      audioEl.addEventListener("error", showMissingAudio);
+      audioEl.src = audioSrc;
+    }
+
     if (summaryEl) summaryEl.textContent = call.summary;
-    if (scrubber) scrubber.max = String(call.durationSeconds || 102);
-    if (totalLabel) totalLabel.textContent = call.duration || "01:42";
+    if (scrubber) scrubber.max = String(call.durationSeconds || 62);
+    if (totalLabel) totalLabel.textContent = call.duration || "01:02";
 
     transcriptEl.innerHTML = call.transcript
-      .map(
-        (line, idx) => `
-      <div class="lp-transcript-line${idx === 0 ? " is-active" : ""}" data-lp-sec="${line.seconds}">
+      .map((line, idx) => {
+        const start = Number(line.startTime ?? 0);
+        const isAgent = String(line.speaker).toLowerCase() === "anuradha";
+        const speakerColor = isAgent ? "var(--accent-seaweed)" : "var(--text-secondary)";
+        const roleClass = isAgent ? "lp-transcript-line--ananya" : "lp-transcript-line--parent";
+        return `
+      <div class="lp-transcript-line ${roleClass}${idx === 0 ? " is-active" : ""}" data-lp-sec="${start}" role="button" tabindex="0" aria-label="Jump to ${escapeHtml(formatSeconds(start))} — ${escapeHtml(line.speaker)}">
         <div class="lp-transcript-meta">
-          <span style="color:${line.speaker === "Ananya" ? "var(--accent-pistachio)" : "var(--status-visit)"};font-weight:600;">${escapeHtml(line.speaker)}</span>
-          <span style="color:var(--text-muted);">${escapeHtml(line.time)}</span>
+          <span style="color:${speakerColor};font-weight:700;">${escapeHtml(line.speaker)}</span>
+          <span style="color:var(--text-muted);">${escapeHtml(formatSeconds(start))}</span>
         </div>
         <p>${escapeHtml(line.text)}</p>
-      </div>`
-      )
+      </div>`;
+      })
       .join("");
 
     const lines = Array.from(transcriptEl.querySelectorAll(".lp-transcript-line"));
-    lines.forEach((l, i) => {
-      l.style.transitionDelay = `${Math.min(i * 45, 280)}ms`;
-    });
 
     const setIcon = (playing) => {
       lpAudioState.isPlaying = playing;
+      playBtn.setAttribute("aria-label", playing ? "Pause sample call" : "Play sample call");
       playIcon.innerHTML = playing
         ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
         : '<path d="M8 5v14l11-7z"/>';
     };
 
-    const highlight = (sec) => {
-      const lines = Array.from(transcriptEl.querySelectorAll(".lp-transcript-line"));
+    const highlight = (sec, shouldScroll = true) => {
       let activeIdx = 0;
       lines.forEach((l, i) => {
         if (sec >= Number(l.dataset.lpSec || 0)) activeIdx = i;
       });
       lines.forEach((l, i) => l.classList.toggle("is-active", i === activeIdx));
-    };
-
-    const stopSim = () => {
-      if (lpAudioState.simTimer) {
-        clearInterval(lpAudioState.simTimer);
-        lpAudioState.simTimer = null;
+      if (shouldScroll && activeIdx !== lpAudioState.lastActiveIdx) {
+        const el = lines[activeIdx];
+        if (el) {
+          transcriptEl.scrollTo({
+            top: Math.max(0, el.offsetTop - transcriptEl.clientHeight / 2 + el.clientHeight / 2),
+            behavior: "smooth",
+          });
+        }
       }
-      setIcon(false);
+      lpAudioState.lastActiveIdx = activeIdx;
     };
 
-    audioEl.addEventListener("canplay", () => {
-      lpAudioState.available = true;
-      fallbackEl.hidden = true;
+    audioEl.addEventListener("loadedmetadata", () => {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        scrubber.max = String(audioEl.duration);
+        totalLabel.textContent = formatSeconds(audioEl.duration);
+      }
     });
-    audioEl.addEventListener("error", () => {
-      lpAudioState.available = false;
-      fallbackEl.hidden = false;
-    });
+
     audioEl.addEventListener("timeupdate", () => {
-      if (!lpAudioState.available) return;
-      scrubber.value = String(Math.floor(audioEl.currentTime));
+      if (!scrubber.matches(":active")) scrubber.value = String(audioEl.currentTime);
       curLabel.textContent = formatSeconds(audioEl.currentTime);
-      highlight(audioEl.currentTime);
+      highlight(audioEl.currentTime, true);
     });
+
+    audioEl.addEventListener("play", () => setIcon(true));
+    audioEl.addEventListener("pause", () => setIcon(false));
     audioEl.addEventListener("ended", () => setIcon(false));
 
-    fetch(call.audioPath, { method: "HEAD" })
-      .then((res) => {
-        if (!res.ok) {
-          lpAudioState.available = false;
-          fallbackEl.hidden = false;
-        }
-      })
-      .catch(() => {
-        lpAudioState.available = false;
-        fallbackEl.hidden = false;
-      });
-
     playBtn.addEventListener("click", () => {
-      if (lpAudioState.available === true) {
-        if (audioEl.paused) {
-          audioEl.play().catch(() => {
-            lpAudioState.available = false;
-            fallbackEl.hidden = false;
-          });
-          setIcon(true);
-        } else {
-          audioEl.pause();
-          setIcon(false);
-        }
-        return;
-      }
-
-      fallbackEl.hidden = false;
-      if (lpAudioState.simTimer) {
-        stopSim();
-        return;
-      }
-      setIcon(true);
-      if (lpAudioState.simSeconds >= call.durationSeconds) lpAudioState.simSeconds = 0;
-
-      lpAudioState.simTimer = setInterval(() => {
-        lpAudioState.simSeconds += 1;
-        if (lpAudioState.simSeconds >= call.durationSeconds) {
-          lpAudioState.simSeconds = call.durationSeconds;
-          stopSim();
-        }
-        scrubber.value = String(lpAudioState.simSeconds);
-        curLabel.textContent = formatSeconds(lpAudioState.simSeconds);
-        highlight(lpAudioState.simSeconds);
-      }, 1000);
+      if (audioBox && audioBox.hidden) return;
+      if (audioEl.paused) audioEl.play().catch(() => showMissingAudio());
+      else audioEl.pause();
     });
+
+    const seekTo = (val) => {
+      const clamped = Math.max(0, Math.min(Number(scrubber.max) || 62, val));
+      audioEl.currentTime = clamped;
+      scrubber.value = String(clamped);
+      curLabel.textContent = formatSeconds(clamped);
+      highlight(clamped, true);
+    };
 
     scrubber.addEventListener("input", () => {
       const val = Number(scrubber.value);
       curLabel.textContent = formatSeconds(val);
-      highlight(val);
-      if (lpAudioState.available === true) audioEl.currentTime = val;
-      else lpAudioState.simSeconds = val;
+      highlight(val, false);
+      if (Number.isFinite(audioEl.duration)) audioEl.currentTime = val;
     });
 
-    transcriptEl.querySelectorAll(".lp-transcript-line").forEach((line) => {
-      line.addEventListener("click", () => {
-        const sec = Number(line.dataset.lpSec || 0);
-        scrubber.value = String(sec);
-        curLabel.textContent = formatSeconds(sec);
-        highlight(sec);
-        if (lpAudioState.available === true) audioEl.currentTime = sec;
-        else lpAudioState.simSeconds = sec;
+    scrubber.addEventListener("change", () => seekTo(Number(scrubber.value)));
+
+    lines.forEach((line) => {
+      const jump = () => {
+        if (audioBox && audioBox.hidden) return;
+        seekTo(Number(line.dataset.lpSec || 0));
+        audioEl.play().catch(() => { });
+      };
+      line.addEventListener("click", jump);
+      line.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          jump();
+        }
       });
     });
   }
   initLandingCallPlayer();
+
+  /* ── Plans & Inline Plan Details Panel ──────────────────────────── */
+  const PLANS = {
+    pilot: {
+      name: "Pilot",
+      price: 2999,
+      features: [
+        "Anuradha answers your office line when busy or not answered",
+        "250 minutes + 100 free minutes for 30 days",
+        "Name, phone, requirement noted for your office team",
+        "Setup help with greeting and questions",
+        "Call forwarding guidance",
+      ],
+    },
+    starter: {
+      name: "Starter",
+      price: 2999,
+      features: [
+        "200 minutes every month",
+        "The same setup help",
+        "Monthly usage shown in your invoice",
+      ],
+    },
+    standard: {
+      name: "Standard",
+      price: 4999,
+      features: [
+        "400 minutes + 50 free minutes every month",
+        "Priority setup support",
+        "Same setup help",
+      ],
+    },
+    custom: {
+      name: "Custom",
+      price: null,
+      features: ["Pricing based on the minutes you need. Contact us for a quote."],
+    },
+  };
+
+  function getPlanTotals(planKey) {
+    const plan = PLANS[planKey];
+    if (!plan || plan.price === null) return null;
+    const gst = Math.round(plan.price * 0.18);
+    const total = plan.price + gst;
+    return { base: plan.price, gst, total };
+  }
+
+  let selectedPlanKey = "pilot";
+
+  const panelEl = document.getElementById("planDetailsPanel");
+  const panelTitle = document.getElementById("panelPlanTitle");
+  const panelBreakdown = document.getElementById("panelPlanBreakdown");
+  const panelFeatures = document.getElementById("panelPlanFeatures");
+  const panelContinueBtn = document.getElementById("panelContinueBtn");
+  const panelChangePlanBtn = document.getElementById("panelChangePlanBtn");
+
+  const bookPlanSelect = document.getElementById("bookPlan");
+  const bookingPlanSummary = document.getElementById("bookingPlanSummary");
+  const bookingPlanLabel = document.getElementById("bookingPlanLabel");
+  const bookingPlanDetail = document.getElementById("bookingPlanDetail");
+  const bookSubmitBtn = document.getElementById("bookSubmitBtn");
+
+  const PLAN_SUMMARY_DETAIL = {
+    pilot: "₹2,999 for 30 days (excludes GST)",
+    starter: "₹2,999 per month (excludes GST)",
+    standard: "₹4,999 per month (excludes GST)",
+    custom: "Quote based on your call volume",
+  };
+
+  function syncPlanSummary() {
+    const chosen = bookPlanSelect?.value || "pilot";
+    const plan = PLANS[chosen] || PLANS.pilot;
+    if (bookingPlanLabel) bookingPlanLabel.textContent = plan.name;
+    if (bookingPlanDetail) bookingPlanDetail.textContent = PLAN_SUMMARY_DETAIL[chosen] || "";
+    if (bookSubmitBtn) bookSubmitBtn.textContent = "Start booking";
+  }
+
+  function showPlanDetails(planKey) {
+    const plan = PLANS[planKey];
+    if (!plan || !panelEl) return;
+    selectedPlanKey = planKey;
+
+    document.querySelectorAll("[data-plan-card]").forEach((card) => {
+      card.classList.toggle("is-selected", card.dataset.planCard === planKey);
+    });
+
+    if (panelTitle) panelTitle.textContent = plan.name;
+
+    if (panelBreakdown) {
+      if (plan.price !== null) {
+        const t = getPlanTotals(planKey);
+        panelBreakdown.textContent = `Plan price ${formatINR(t.base)} + GST ${formatINR(t.gst)} = ${formatINR(t.total)}`;
+      } else {
+        panelBreakdown.textContent = "Quote based on your call volume.";
+      }
+    }
+
+    if (panelFeatures) {
+      panelFeatures.innerHTML = plan.features.map((f) => `<li>${escapeHtml(f)}</li>`).join("");
+    }
+
+    panelEl.hidden = false;
+    panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  document.querySelectorAll("[data-choose-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const planKey = btn.dataset.choosePlan || "pilot";
+      if (planKey === "custom") {
+        if (panelEl) panelEl.hidden = true;
+        document.querySelectorAll("[data-plan-card]").forEach((card) => {
+          card.classList.toggle("is-selected", card.dataset.planCard === "custom");
+        });
+        if (bookPlanSelect) bookPlanSelect.value = "custom";
+        syncPlanSummary();
+        document.getElementById("start-booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          document.getElementById("bookName")?.focus({ preventScroll: true });
+        }, 400);
+        return;
+      }
+      showPlanDetails(planKey);
+    });
+  });
+
+  panelChangePlanBtn?.addEventListener("click", () => {
+    if (panelEl) panelEl.hidden = true;
+    document.querySelectorAll("[data-plan-card]").forEach((card) => card.classList.remove("is-selected"));
+    document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  panelContinueBtn?.addEventListener("click", () => {
+    if (bookPlanSelect) bookPlanSelect.value = selectedPlanKey;
+    syncPlanSummary();
+    document.getElementById("start-booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      document.getElementById("bookName")?.focus({ preventScroll: true });
+    }, 400);
+  });
+
+  bookPlanSelect?.addEventListener("change", syncPlanSummary);
+  syncPlanSummary();
 
   /* ── FAQ Accordion ──────────────────────────────────────────────── */
   const faqItems = Array.from(document.querySelectorAll(".faq-item"));
@@ -416,225 +590,236 @@
     });
   });
 
-  /* ── Demo Booking Form Validation & Confirmation ────────────────── */
-  const form = document.getElementById("demoBookingForm");
-  const confirmation = document.getElementById("demoConfirmation");
-  const confirmSummary = document.getElementById("confirmSummary");
-  const bookAnotherBtn = document.getElementById("bookAnotherBtn");
+  /* ── Start Booking Form (direct POST to CONFIG.BOOKING_WEBHOOK_URL) ── */
+  const bookingForm = document.getElementById("startBookingForm");
+  const bookingErrorBanner = document.getElementById("bookingErrorBanner");
+  const bookingErrorText = document.getElementById("bookingErrorText");
+  const bookingSuccess = document.getElementById("bookingSuccess");
+  const bookingSuccessText = document.getElementById("bookingSuccessText");
+  const bookingSuccessMeta = document.getElementById("bookingSuccessMeta");
 
   function setFieldError(inputEl, errEl, message) {
     if (errEl) errEl.textContent = message || "";
     if (inputEl) inputEl.classList.toggle("input--error", Boolean(message));
   }
 
-  function normalizeIndianMobile(raw) {
-    let digits = String(raw || "").replace(/\D/g, "");
-    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
-    if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
-    return /^[6-9]\d{9}$/.test(digits) ? digits : "";
+  function showBookingError(msg) {
+    if (bookingErrorText) bookingErrorText.textContent = msg;
+    if (bookingErrorBanner) bookingErrorBanner.hidden = false;
   }
 
-  let isSubmittingBooking = false;
+  function hideBookingError() {
+    if (bookingErrorText) bookingErrorText.textContent = "";
+    if (bookingErrorBanner) bookingErrorBanner.hidden = true;
+  }
 
-  if (form) {
-    const formErrorBanner = document.getElementById("demoFormError");
-    const submitBtn = document.getElementById("demoSubmitBtn");
-    const defaultBtnHtml = `Request Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  function normalizeTenDigitPhone(raw) {
+    const digits = String(raw || "").replace(/\D/g, "");
+    return /^\d{10}$/.test(digits) ? digits : "";
+  }
 
-    const hideFormError = () => {
-      if (formErrorBanner) {
-        formErrorBanner.textContent = "";
-        formErrorBanner.hidden = true;
-      }
-    };
+  if (bookingForm) {
+    let submitting = false;
 
-    const showFormError = (msg) => {
-      if (formErrorBanner) {
-        formErrorBanner.textContent = msg;
-        formErrorBanner.hidden = false;
-      }
-    };
-
-    form.addEventListener("submit", async (e) => {
+    bookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (isSubmittingBooking) return; // Prevent duplicate double-click submissions
+      if (submitting) return;
+      hideBookingError();
 
-      hideFormError();
+      const planEl = document.getElementById("bookPlan");
+      const nameEl = document.getElementById("bookName");
+      const orgEl = document.getElementById("bookOrg");
+      const orgTypeEl = document.getElementById("bookOrgType");
+      const cityEl = document.getElementById("bookCity");
+      const phoneEl = document.getElementById("bookPhone");
+      const emailEl = document.getElementById("bookEmail");
+      const gstEl = document.getElementById("bookGst");
+      const msgEl = document.getElementById("bookMessage");
+      const agreeEl = document.getElementById("bookAgree");
+      const waConsentEl = document.getElementById("bookWhatsappConsent");
 
-      const nameEl = document.getElementById("demoName");
-      const phoneEl = document.getElementById("demoPhone");
-      const emailEl = document.getElementById("demoEmail");
-      const businessEl = document.getElementById("demoBusiness");
-
-      const errName = document.getElementById("errName");
-      const errPhone = document.getElementById("errPhone");
-      const errEmail = document.getElementById("errEmail");
-      const errBusiness = document.getElementById("errBusiness");
-
+      const plan = String(planEl?.value || "pilot").toLowerCase();
       const name = nameEl.value.trim();
-      const rawPhone = phoneEl.value.trim();
-      const validMobile = normalizeIndianMobile(rawPhone);
+      const organisation = orgEl.value.trim();
+      const orgType = orgTypeEl.value;
+      const city = cityEl.value.trim();
+      const phone = normalizeTenDigitPhone(phoneEl.value.trim());
       const email = emailEl.value.trim();
-      const businessType = businessEl.value;
+      const gst = gstEl.value.trim();
+      const message = msgEl.value.trim();
+      const whatsappConsent = Boolean(waConsentEl?.checked);
 
       let valid = true;
 
-      if (name.length < 2) {
-        setFieldError(nameEl, errName, "Please enter your name.");
+      if (!PLANS[plan]) {
+        setFieldError(planEl, document.getElementById("errPlan"), "Please select a plan.");
         valid = false;
       } else {
-        setFieldError(nameEl, errName, "");
+        setFieldError(planEl, document.getElementById("errPlan"), "");
       }
 
-      if (!validMobile) {
-        setFieldError(phoneEl, errPhone, "Enter a valid 10-digit Indian mobile number.");
+      if (!name) {
+        setFieldError(nameEl, document.getElementById("errBookName"), "Please enter your full name.");
         valid = false;
       } else {
-        setFieldError(phoneEl, errPhone, "");
+        setFieldError(nameEl, document.getElementById("errBookName"), "");
+      }
+
+      if (!organisation) {
+        setFieldError(orgEl, document.getElementById("errBookOrg"), "Please enter your organisation name.");
+        valid = false;
+      } else {
+        setFieldError(orgEl, document.getElementById("errBookOrg"), "");
+      }
+
+      if (!orgType) {
+        setFieldError(orgTypeEl, document.getElementById("errBookOrgType"), "Please select your organisation type.");
+        valid = false;
+      } else {
+        setFieldError(orgTypeEl, document.getElementById("errBookOrgType"), "");
+      }
+
+      if (!city) {
+        setFieldError(cityEl, document.getElementById("errBookCity"), "Please enter your city.");
+        valid = false;
+      } else {
+        setFieldError(cityEl, document.getElementById("errBookCity"), "");
+      }
+
+      if (!phone) {
+        setFieldError(phoneEl, document.getElementById("errBookPhone"), "Enter a valid 10-digit phone number.");
+        valid = false;
+      } else {
+        setFieldError(phoneEl, document.getElementById("errBookPhone"), "");
       }
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setFieldError(emailEl, errEmail, "Enter a valid email address.");
+        setFieldError(emailEl, document.getElementById("errBookEmail"), "Enter a valid email address.");
         valid = false;
       } else {
-        setFieldError(emailEl, errEmail, "");
+        setFieldError(emailEl, document.getElementById("errBookEmail"), "");
       }
 
-      if (!businessType) {
-        setFieldError(businessEl, errBusiness, "Please select your business type.");
+      if (!agreeEl.checked) {
+        setFieldError(agreeEl, document.getElementById("errBookAgree"), "Please agree to the terms and privacy note.");
         valid = false;
       } else {
-        setFieldError(businessEl, errBusiness, "");
+        setFieldError(agreeEl, document.getElementById("errBookAgree"), "");
       }
 
-      if (!valid) {
-        showToast("Please fix the highlighted fields before submitting.", true);
+      if (!valid) return;
+
+      submitting = true;
+      bookSubmitBtn.disabled = true;
+      bookSubmitBtn.textContent = "Sending...";
+
+      const PLAN_LABELS = {
+        pilot: "Pilot ₹2,999",
+        starter: "Starter ₹2,999",
+        standard: "Standard ₹4,999",
+        custom: "Custom",
+      };
+
+      const webhookUrl = String(siteConfig.BOOKING_WEBHOOK_URL || "").trim();
+      if (!webhookUrl) {
+        showBookingError(
+          `Something went wrong. Please try again, or call ${siteConfig.PUBLIC_PHONE}.`
+        );
+        submitting = false;
+        bookSubmitBtn.disabled = false;
+        bookSubmitBtn.textContent = "Start booking";
         return;
       }
 
-      isSubmittingBooking = true;
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-      }
+      const payload = {
+        name,
+        phone,
+        email,
+        instituteName: organisation,
+        businessType: orgType,
+        plan: PLAN_LABELS[plan] || "Custom",
+        gstNumber: gst,
+        message,
+        whatsappUpdates: whatsappConsent,
+      };
 
       try {
-        const res = await window.submitDemoBooking({
-          name,
-          phone: `+91 ${validMobile}`,
-          email,
-          businessType,
+        const res = await fetch(webhookUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
         });
 
-        if (res && res.ok) {
-          form.reset();
-          hideFormError();
-          form.hidden = true;
-          confirmation.hidden = false;
-
-          const msgEl = document.getElementById("confirmMessage");
-          if (msgEl) {
-            msgEl.textContent =
-              "Thank you! Your demo request has been sent to the AUBE team. We will contact you shortly to schedule your demo.";
-          }
-
-          confirmSummary.innerHTML = `
-            <div><span>Name</span><strong>${escapeHtml(res.entry.name)}</strong></div>
-            <div><span>Phone</span><strong style="font-family:var(--font-mono);font-size:0.82rem;">${escapeHtml(res.entry.phone)}</strong></div>
-            <div><span>Email</span><strong style="font-size:0.82rem;word-break:break-word;">${escapeHtml(res.entry.email)}</strong></div>
-            <div><span>Business Type</span><strong>${escapeHtml(res.entry.businessType)}</strong></div>
-            <div style="grid-column:1 / -1;"><span>Submitted At</span><strong style="font-family:var(--font-mono);font-size:0.78rem;">${escapeHtml(res.entry.submittedAt)}</strong></div>
-          `;
-          showToast("Demo request sent successfully!");
-        } else {
-          // Do NOT clear entered details when sending fails
-          const errText =
-            (res && res.error) ||
-            "Could not send your request right now. Please try again.";
-          showFormError(errText);
-          showToast(errText, true);
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || data.success !== true) {
+          showBookingError(
+            `Something went wrong. Please try again, or call ${siteConfig.PUBLIC_PHONE}.`
+          );
+          return;
         }
-      } catch (err) {
-        const fallbackMsg =
-          "Unable to send your request right now. Please check your connection and try again.";
-        showFormError(fallbackMsg);
-        showToast(fallbackMsg, true);
+
+        bookingForm.hidden = true;
+        if (bookingPlanSummary) bookingPlanSummary.hidden = true;
+
+        if (bookingSuccessText) {
+          bookingSuccessText.textContent =
+            "Booking received. Thanks for choosing AUBE. Our team will call you within 1 working day.";
+        }
+        if (bookingSuccessMeta) {
+          bookingSuccessMeta.textContent = `${payload.plan} · ${payload.instituteName}`;
+        }
+        if (bookingSuccess) bookingSuccess.hidden = false;
+      } catch {
+        showBookingError(
+          `Something went wrong. Please try again, or call ${siteConfig.PUBLIC_PHONE}.`
+        );
       } finally {
-        isSubmittingBooking = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = defaultBtnHtml;
-        }
+        submitting = false;
+        bookSubmitBtn.disabled = false;
+        bookSubmitBtn.textContent = "Start booking";
       }
     });
 
-    ["demoName", "demoPhone", "demoEmail", "demoBusiness"].forEach((id) => {
+    ["bookPlan", "bookName", "bookOrg", "bookOrgType", "bookCity", "bookPhone", "bookEmail", "bookAgree"].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener("input", () => {
+      const clear = () => {
         el.classList.remove("input--error");
-        hideFormError();
-        const err = el.parentElement?.querySelector(".field-error");
+        hideBookingError();
+        const field = el.closest(".field");
+        const err = field ? field.querySelector(".field-error") : null;
         if (err) err.textContent = "";
-      });
-      el.addEventListener("change", () => {
-        el.classList.remove("input--error");
-        hideFormError();
-        const err = el.parentElement?.querySelector(".field-error");
-        if (err) err.textContent = "";
-      });
+      };
+      el.addEventListener("input", clear);
+      el.addEventListener("change", clear);
     });
   }
 
-  if (bookAnotherBtn && form && confirmation) {
-    bookAnotherBtn.addEventListener("click", () => {
-      form.reset();
-      confirmation.hidden = true;
-      form.hidden = false;
-    });
-  }
-
-  /* ── Interactive Sector Use-Case Preview ────────────────────────── */
+  /* ── Interactive Organisation Use-Case Preview ──────────────────── */
   const SECTOR_DATA = {
     coaching: {
-      badge: "Primary Pilot · Live",
+      badge: "Primary pilot",
       greeting:
-        "“Namaskaram! NEET / JEE batch details gurinchi call chesara? Student present class and preferred callback time cheptara?”",
-      fields: ["Parent Name", "Phone", "Course / Exam", "Batch Slot", "Callback Time"],
-      whatsapp:
-        "New Enquiry: Intermediate MPC + JEE coaching · Parent asked for fee sheet & weekend demo · Status: New.",
+        "“Namaskaram. Course or batch details gurinchi call chesara? Mee peru, phone number mariyu question cheppagalara?”",
+      fields: ["Name", "Phone number", "Course or batch", "Message"],
+      followup: "Your staff call back with fees, batch timings and admission details.",
     },
     schools: {
-      badge: "Primary Pilot · Live",
+      badge: "Primary pilot",
       greeting:
-        "“Namaskaram! Admission, hostel, or bus route details kavala? Mee peru and child class cheppandi, ma team callback chestaru.”",
-      fields: ["Parent Name", "Phone", "Class Seeking", "Hostel / Bus", "Campus Visit"],
-      whatsapp:
-        "New Enquiry: Class 10 admission & transport route check · Callback reminder added for today.",
+        "“Namaskaram. Admission, hostel or bus route details kavala? Mee peru, child class mariyu phone number cheppandi.”",
+      fields: ["Name", "Phone number", "Class or course", "Message"],
+      followup: "Your office team calls back with admission details and timings.",
     },
-    clinics: {
-      badge: "Expanding Next",
+    other: {
+      badge: "Open to all",
       greeting:
-        "“Namaskaram! Appointment slot or doctor timing kosam call chesara? Mee peru and preferred consultation time cheppagalara?”",
-      fields: ["Patient Name", "Phone", "Department", "Preferred Slot", "Callback"],
-      whatsapp:
-        "Appointment Enquiry: Evening consultation requested · Saved cleanly for front-desk confirmation.",
-    },
-    salons: {
-      badge: "Expanding Next",
-      greeting:
-        "“Hello! Service pricing or weekend booking kosam call chesara? Mee name, service, and preferred slot note cheskuntanu.”",
-      fields: ["Client Name", "Phone", "Service Type", "Preferred Day", "Slot Time"],
-      whatsapp:
-        "Booking Enquiry: Weekend slot / bridal package question · Ready for quick confirmation.",
-    },
-    showrooms: {
-      badge: "Expanding Next",
-      greeting:
-        "“Namaskaram! Model availability, price, or test visit book cheyyala? Mee peru and best callback number cheppandi.”",
-      fields: ["Buyer Name", "Phone", "Model / Item", "Visit Window", "Callback"],
-      whatsapp:
-        "Showroom Enquiry: Price check & walk-in visit requested · Added to sales callback queue.",
+        "“Namaskaram. Mee enquiry note cheskuntanu. Mee peru, phone number mariyu message cheppagalara?”",
+      fields: ["Name", "Phone number", "Requirement", "Message"],
+      followup: "Your staff review the caller's message and call back.",
     },
   };
 
@@ -649,21 +834,18 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
     });
-    usecasePreview.style.animation = "none";
-    void usecasePreview.offsetWidth;
-    usecasePreview.style.animation = "";
     usecasePreview.innerHTML = `
       <div class="output-card">
         <div class="output-card-label">
-          <span>Ananya Greeting</span>
+          <span>Anuradha greeting</span>
           <span>${escapeHtml(s.badge)}</span>
         </div>
         <p>${escapeHtml(s.greeting)}</p>
       </div>
       <div class="output-card">
         <div class="output-card-label">
-          <span>Fields Captured</span>
-          <span>Auto-saved</span>
+          <span>Details noted</span>
+          <span>Minimal data</span>
         </div>
         <div class="output-fields">
           ${s.fields.map((f) => `<span class="output-field-tag">${escapeHtml(f)}</span>`).join("")}
@@ -671,10 +853,10 @@
       </div>
       <div class="output-card">
         <div class="output-card-label">
-          <span>WhatsApp Summary</span>
-          <span style="color:var(--accent-emerald);">Owner</span>
+          <span>Next step</span>
+          <span>Office callback</span>
         </div>
-        <p>${escapeHtml(s.whatsapp)}</p>
+        <p>${escapeHtml(s.followup)}</p>
       </div>
     `;
   }
